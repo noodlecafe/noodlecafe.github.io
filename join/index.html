@@ -48,6 +48,10 @@ video.jp-vid{object-fit:contain}
 .jp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.jp-two{grid-template-columns:1fr}}
 .jp details{border-bottom:1px solid var(--line);padding:12px 0}.jp summary{font-weight:700;cursor:pointer;font-size:17px}.jp details p{margin-top:8px;font-size:16px}
 .jp-sign{font-size:18px}
+.jp-sub{font-size:15px!important;color:#777!important}
+.jp-sidebar{list-style:none;margin:0;padding:6px 0;border-radius:16px;border:1px solid var(--line);background:#fff}
+.jp-sh{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a94;font-weight:700;padding:12px 16px 4px}
+.jp-si{display:flex;align-items:center;gap:12px;padding:7px 16px;font-size:17px;font-weight:700}.jp-si img{width:34px;height:34px;border-radius:9px}
 .jp-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(255,255,255,0),#fff 30%);transform:translateY(120%);transition:transform .3s ease}
 .jp-sticky.show{transform:none}.jp-sticky .btn{max-width:520px;margin:0 auto;min-height:56px}
 @media (prefers-reduced-motion:reduce){.jp-sticky{transition:none}}
@@ -55,24 +59,25 @@ video.jp-vid{object-fit:contain}
 <section class="jp"><div class="wrap">
 <div class="jp-sent">📬 Sent! Your cheat sheet is on its way to your inbox</div>
 <div class="jp-hey"><img src="/assets/logo.png" alt=""><div><b>Hey, it's Noodle 👋</b><span>the guy from the reels</span></div></div>
-<h1>Can I show you something? <span class="pink">It takes 2 minutes.</span></h1>
-<p>That cheat sheet is one page. Inside <b>Noodlecafé Sessions</b> is everything around it: short video lessons that finally connect the dots, guitar guides, handy tools, and a community of people learning exactly like you. Here's a quick look inside 👇</p>
+<h1>Make your own songs from scratch. <span class="pink">Everything I've learned, in one place.</span></h1>
+<p>That cheat sheet is one page. Inside <b>Noodlecafé Sessions</b> is the whole path: understand the music, write your songs, produce them on your computer, with a community of people making music right next to you. Here's a 2-minute look inside 👇</p>
 <div class="jp-watch"><div class="jp-hint" aria-hidden="true"><span>psst… watch this first 👀</span><svg viewBox="0 0 70 50" width="58" height="42"><path d="M52 4 C 58 22, 44 34, 30 42" fill="none" stroke="#E8336F" stroke-width="4" stroke-linecap="round"/><path d="M38 32 L 28 43 L 42 46" fill="none" stroke="#E8336F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><button type="button" class="jp-vid jp-poster" id="jp-play" aria-label="Play: a 2-minute look inside Noodlecafé Sessions"><img src="/join/thumb.jpg?v=3" alt="" width="1280" height="720"><span class="jp-pb" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></button></div>
-<a class="btn btn-go btn-big btn-wide" data-join data-medium="join_top" href="https://whop.com/noodlehub/join-nc/"><span>Join the community 🎸</span><small>Free for 14 days · cancel anytime</small></a>
+<a class="btn btn-go btn-big btn-wide" data-join data-medium="join_top" href="https://whop.com/noodlehub/join-nc/"><span>Join the community 🎶</span><small>Free for 14 days · cancel anytime</small></a>
+<div class="jp-card jp-side"><h2>What's inside 👀</h2><p class="jp-sub">The same sidebar you saw in the reel, the real one:</p><ul class="jp-sidebar"><li class="jp-sh">🧠 Step 1 · Understand</li><li class="jp-si"><img src="/assets/icons/theory-1-fundamentals.png" alt="" width="40" height="40" loading="lazy">Theory 1 · Fundamentals</li><li class="jp-si"><img src="/assets/icons/theory-2-melody.png" alt="" width="40" height="40" loading="lazy">Theory 2 · Melody</li><li class="jp-si"><img src="/assets/icons/theory-3-harmony.png" alt="" width="40" height="40" loading="lazy">Theory 3 · Harmony</li><li class="jp-si"><img src="/assets/icons/guitar-guides.png" alt="" width="40" height="40" loading="lazy">Guitar Guides</li><li class="jp-sh">✍️ Step 2 · Create</li><li class="jp-si"><img src="/assets/icons/write-better-songs.png" alt="" width="40" height="40" loading="lazy">Write Better Songs</li><li class="jp-sh">🎛️ Step 3 · Produce</li><li class="jp-si"><img src="/assets/icons/master-your-daw.png" alt="" width="40" height="40" loading="lazy">Master Your DAW</li><li class="jp-sh">☕ Community</li><li class="jp-si"><img src="/assets/icons/the-cafe.png" alt="" width="40" height="40" loading="lazy">The Café</li><li class="jp-si"><img src="/assets/icons/member-directory.png" alt="" width="40" height="40" loading="lazy">Member Directory</li><li class="jp-sh">🧰 Tools</li><li class="jp-si"><img src="/assets/icons/noodlehub.png" alt="" width="40" height="40" loading="lazy">NoodleHub</li><li class="jp-si"><img src="/assets/icons/noodlesplit.png" alt="" width="40" height="40" loading="lazy">NoodleSplit</li><li class="jp-si"><img src="/assets/icons/flashcards.png" alt="" width="40" height="40" loading="lazy">Flashcards</li></ul></div>
 <div class="jp-card"><h2>What you get 🎁</h2><ul class="jp-list">
+<li><i>🎬</i><span><b>197 short video lessons.</b> From your first chord to writing, recording and mixing your own songs.</span></li>
 <li><i>🎸</i><span><b>11 guitar guides.</b> Fretboard Fluency, every note mapped in 7 tunings, and the guitar theory cheatsheet.</span></li>
-<li><i>🎬</i><span><b>197 short video lessons.</b> From "what is a key?" all the way to writing your own songs.</span></li>
 <li><i>🛠️</i><span><b>Tools you'll actually use.</b> Chord finder, scale explorer, key finder and a guitar chord library.</span></li>
 <li><i>💬</i><span><b>A community that gets it.</b> Ask anything. Nobody judges, everybody's learning.</span></li></ul></div>
 <div class="jp-card jp-love"><h2>The part I love most 🎧</h2>
-<p>Post a recording of yourself playing, any level, wrong notes and all. <b>I'll listen and reply personally with what to work on next.</b> Me, not a bot.</p></div>
+<p>Post a recording of your playing or your song, any level, wrong notes and all. <b>I'll listen and reply personally with what to work on next.</b> Me, not a bot.</p></div>
 <a class="btn btn-go btn-big btn-wide" data-join data-medium="join_mid" href="https://whop.com/noodlehub/join-nc/"><span>Yes, I want in 🙌</span><small>Free for 14 days · cancel anytime</small></a>
 <div class="jp-card"><h2>Want to try a lesson first? 🍿</h2><p>Here's a full one, free. Four minutes, and you'll never hear chords the same way again.</p>
 <a class="jp-lesson" href="/lesson/why-chords-pull/?r=join"><img src="/lesson/why-chords-pull/thumb.jpg" alt="Play the free lesson: Chords have jobs (3:48)" loading="lazy" width="1200" height="675"></a></div>
 <div class="jp-card"><h2>You're not alone 🙌</h2>
-<p>These reels have been watched <b>millions of times</b>, and most of the people watching are over 35. A lot of them played for years and still felt lost. If that's you, you're not late. You're right on time.</p></div>
+<p>These reels have been watched <b>millions of times</b> by people who love music and want to make their own. A lot of them felt lost for years. If that's you, you're not late. You're right on time.</p></div>
 <div class="jp-two">
-<div class="jp-card"><h2>✅ This is for you</h2><p>if you want to understand what you're playing, and one day make music that sounds like you.</p></div>
+<div class="jp-card"><h2>✅ This is for you</h2><p>if you want to understand music and make songs that sound like you.</p></div>
 <div class="jp-card"><h2>❌ Not for you</h2><p>if you only want tabs for specific songs. I'd rather tell you now.</p></div></div>
 <div class="jp-card"><h2>The deal, because you came from the reels 💸</h2><ul class="jp-list">
 <li><i>🆓</i><span><b>14 days free.</b> You add a card, but nothing is charged for 14 days.</span></li>
@@ -80,14 +85,14 @@ video.jp-vid{object-fit:contain}
 <li><i>👋</i><span>Cancel anytime from your account.</span></li>
 <li><i>🤝</i><span>Charged and it's not for you? Email me within 7 days for a full refund.</span></li></ul></div>
 <div class="jp-card"><h2>Questions? 🙋</h2>
-<details><summary>Is it really for guitar?</summary><p>Yes. Some lessons are shown on a keyboard, but the ideas are exactly the same on guitar, and the 11 guitar guides put everything right on the neck.</p></details>
+<details><summary>Do I need to play guitar?</summary><p>No. Follow along on guitar, piano or just your computer: the ideas are the same on every instrument, and the DAW course shows you how to make songs in Reaper. If you play guitar, the 11 guitar guides put everything right on the neck.</p></details>
 <details><summary>I'm a total beginner.</summary><p>Perfect, honestly. It starts from zero: the 12 notes.</p></details>
 <details><summary>I don't have much time.</summary><p>The lessons are short. Ten minutes a day is plenty.</p></details>
 <details><summary>What if I don't like it?</summary><p>Cancel before day 14 and you pay nothing. Charged and changed your mind? Email me within 7 days and I'll refund you.</p></details></div>
 <p class="jp-sign">See you inside? 🤝<br><b>Noodle</b></p>
-<a class="btn btn-go btn-big btn-wide" data-join data-medium="join_end" href="https://whop.com/noodlehub/join-nc/"><span>Join the community 🎸</span><small>14 days free · then $4.99 your first month</small></a>
+<a class="btn btn-go btn-big btn-wide" data-join data-medium="join_end" href="https://whop.com/noodlehub/join-nc/"><span>Join the community 🎶</span><small>14 days free · then $4.99 your first month</small></a>
 </div></section>
-<div class="jp-sticky" id="jp-sticky" aria-hidden="true"><a class="btn btn-go btn-big btn-wide" data-join data-medium="join_sticky" href="https://whop.com/noodlehub/join-nc/"><span>Join the community 🎸</span><small>Free for 14 days</small></a></div>
+<div class="jp-sticky" id="jp-sticky" aria-hidden="true"><a class="btn btn-go btn-big btn-wide" data-join data-medium="join_sticky" href="https://whop.com/noodlehub/join-nc/"><span>Join the community 🎶</span><small>Free for 14 days</small></a></div>
 <script>
 /* 25 Nov (user): the walkthrough plays from our own site, not YouTube (no title bar, 'More videos', subtitles or playlist).
    The thumbnail is a button; one tap swaps in the video and starts it with sound. Counted as 'video_play'. */
