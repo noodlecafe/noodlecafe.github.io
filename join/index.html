@@ -34,7 +34,7 @@ video.jp-vid{object-fit:contain}
 .jp-hint{position:absolute;left:50%;top:-80px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
 .jp-hint span{font-family:'Caveat',cursive;font-weight:700;font-size:27px;color:#E8336F;transform:rotate(-4deg);white-space:nowrap;line-height:1}
 .jp-hint svg{margin-top:2px;margin-left:-6px}
-.jp-pb{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#E8336F;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(232,51,111,.45);padding-left:5px;box-sizing:border-box}
+.jp-pb{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#E8336F;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(232,51,111,.45);padding:0;box-sizing:border-box}.jp-pb svg{display:block;transform:translateX(2px)}
 .jp-pb::after{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px solid rgba(232,51,111,.55);animation:jp-ring 1.8s ease-out infinite}
 @keyframes jp-ring{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
 .jp-poster:hover .jp-pb{transform:scale(1.06)}.jp-pb{transition:transform .2s ease}
@@ -73,7 +73,7 @@ video.jp-vid{object-fit:contain}
 <p>Post a recording of your playing or your song, any level, wrong notes and all. <b>I'll listen and reply personally with what to work on next.</b> Me, not a bot.</p></div>
 <a class="btn btn-go btn-big btn-wide" data-join data-medium="join_mid" href="https://whop.com/noodlehub/join-nc/"><span>Yes, I want in 🙌</span><small>Free for 14 days · cancel anytime</small></a>
 <div class="jp-card"><h2>Want to try a lesson first? 🍿</h2><p>Here's a full one, free. Four minutes, and you'll never hear chords the same way again.</p>
-<a class="jp-lesson" href="/lesson/why-chords-pull/?r=join"><img src="/lesson/why-chords-pull/thumb.jpg" alt="Play the free lesson: Chords have jobs (3:48)" loading="lazy" width="1200" height="675"></a></div>
+<button type="button" class="jp-vid jp-poster" id="jp-lesson" aria-label="Play the free lesson: Chords have jobs (3:48)"><img src="/lesson/why-chords-pull/thumb_v2.jpg" alt="" loading="lazy" width="1280" height="720"><span class="jp-pb" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></button></div>
 <div class="jp-card"><h2>You're not alone 🙌</h2>
 <p>These reels have been watched <b>millions of times</b> by people who love music and want to make their own. A lot of them felt lost for years. If that's you, you're not late. You're right on time.</p></div>
 <div class="jp-two">
@@ -85,7 +85,7 @@ video.jp-vid{object-fit:contain}
 <li><i>👋</i><span>Cancel anytime from your account.</span></li>
 <li><i>🤝</i><span>Charged and it's not for you? Email me within 7 days for a full refund.</span></li></ul></div>
 <div class="jp-card"><h2>Questions? 🙋</h2>
-<details><summary>Do I need to play guitar?</summary><p>No. Follow along on guitar, piano or just your computer: the ideas are the same on every instrument, and the DAW course shows you how to make songs in Reaper. If you play guitar, the 11 guitar guides put everything right on the neck.</p></details>
+<details><summary>Do I need an instrument?</summary><p>No. Follow along on whatever you have, or just your computer. The ideas work the same on every instrument, and the DAW course shows you how to make whole songs in Reaper.</p></details>
 <details><summary>I'm a total beginner.</summary><p>Perfect, honestly. It starts from zero: the 12 notes.</p></details>
 <details><summary>I don't have much time.</summary><p>The lessons are short. Ten minutes a day is plenty.</p></details>
 <details><summary>What if I don't like it?</summary><p>Cancel before day 14 and you pay nothing. Charged and changed your mind? Email me within 7 days and I'll refund you.</p></details></div>
@@ -101,6 +101,14 @@ var v=document.createElement('video');v.className='jp-vid';v.src='/join/look-ins
 b.replaceWith(v);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
 try{var q=new URLSearchParams(location.search),s=(q.get('s')||'site').replace(/[^a-z0-9]/gi,'').toLowerCase(),r=(q.get('r')||'direct').replace(/[^a-z0-9_-]/gi,'');
 navigator.sendBeacon('https://go.noodlecafemusic.com/e',JSON.stringify({ev:'video_play',sheet:s,page:'join',src:r}));}catch(e){}
+});})();
+</script>
+<script>
+(function(){var b=document.getElementById('jp-lesson');if(!b)return;b.addEventListener('click',function(){
+var v=document.createElement('video');v.className='jp-vid';v.src='/lesson/why-chords-pull/why-chords-pull.mp4';v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('controlslist','nodownload noplaybackrate');v.setAttribute('disablepictureinpicture','');v.poster='/lesson/why-chords-pull/poster.jpg';
+b.replaceWith(v);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+try{var q=new URLSearchParams(location.search),s=(q.get('s')||'site').replace(/[^a-z0-9]/gi,'').toLowerCase(),r=(q.get('r')||'direct').replace(/[^a-z0-9_-]/gi,'');
+navigator.sendBeacon('https://go.noodlecafemusic.com/e',JSON.stringify({ev:'lesson',sheet:s,page:'join',src:r}));}catch(e){}
 });})();
 </script>
 <script>
