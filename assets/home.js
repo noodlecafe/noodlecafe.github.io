@@ -1,6 +1,5 @@
 /* Noodlecafé home (YouTube), 14 Dec 2026.
-   - every [data-join] goes through the Noodle Counter (/go counts the click, then opens the Whop checkout with NOODLE499 + UTM)
-   - ?v=<video> in a YouTube description tags the visit as yt-<video>; a youtube.com referrer as "youtube"
+   - tracking is Noodle Pulse (assets/pulse.js): see the comment at its top; join links go through go.noodlecafemusic.com/go
    - the tour plays muted with our own captions, "tap for sound" restarts it with sound
    - the path tabs fill the dotted guitar; three working NoodleHub tools with sound made in the browser */
 (function () {
@@ -9,27 +8,16 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ================= tracking ================= */
+  /* ================= join links ================= */
+  // Noodle Pulse (assets/pulse.js, loaded first) counts the visit. Every [data-join] goes through the Noodle Counter:
+  // /go saves the click with this visit's id (so it counts even if a blocker stops pulse.js), then opens the Whop checkout
+  // (7 days free, then $10/month). ?pulse=off browsers send me=1, so the owner's own clicks are never counted.
   var COUNTER = 'https://go.noodlecafemusic.com';
-  var q = new URLSearchParams(location.search);
-  var clean = function (v) { return (v || '').toString().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 36); };
-  var src = '';
-  try { src = sessionStorage.getItem('nc_src') || ''; } catch (e) {}
-  var fresh = q.get('v') ? 'yt-' + clean(q.get('v')) : clean(q.get('src') || q.get('r'));
-  if (!fresh && /(^|\.)(youtube\.com|youtu\.be)$/.test((function () { try { return new URL(document.referrer).hostname; } catch (e) { return ''; } })())) fresh = 'youtube';
-  if (fresh) src = fresh;
-  if (!src) src = 'direct';
-  try { sessionStorage.setItem('nc_src', src); } catch (e) {}
-  var local = /^(localhost|127\.|\[::1\]|$)/.test(location.hostname);
-  function track(ev, page) {
-    var body = JSON.stringify({ ev: ev, sheet: 'yt', page: page || 'home', src: src });
-    if (local) { try { console.log('[counter test]', ev, src); } catch (e) {} return; }
-    try { if (navigator.sendBeacon && navigator.sendBeacon(COUNTER + '/e', body)) return; } catch (e) {}
-    try { fetch(COUNTER + '/e', { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }); } catch (e) {}
+  function joinHref(medium) {
+    return COUNTER + '/go?s=yt&p=' + encodeURIComponent(medium || 'home') + '&src=' + encodeURIComponent(window.pulseSrc || 'direct') +
+      (window.pulseSid ? '&sid=' + window.pulseSid : '') + (window.pulseMe ? '&me=1' : '') + (window.pulseTest ? '&test=1' : '') + '&pg=home&o=t7';
   }
-  function joinHref(medium) { return COUNTER + '/go?s=yt&p=' + encodeURIComponent(medium || 'home') + '&src=' + encodeURIComponent(src) + '&pg=home&o=t7'; }
   $$('a[data-join]').forEach(function (a) { a.href = joinHref(a.getAttribute('data-medium')); });
-  track('view');
 
   /* ================= live YouTube numbers (counter /yt, cached 6 h; the typed-in numbers stay if it fails) ================= */
   (function () {
@@ -75,7 +63,7 @@
 
   /* ================= the tour ================= */
   var tv = $('#tourVideo'), caps = $('#caps'), sound = $('#sound'), soundT = sound && $('.sound-t', sound);
-  var tourCounted = false, userPaused = false;
+  var userPaused = false;
   if (tv) {
     var tr = tv.textTracks && tv.textTracks[0];
     function hookTrack(t) {
@@ -92,7 +80,6 @@
       tv.muted = false; tv.currentTime = typeof at === 'number' ? at : 0; userPaused = false;
       var p = tv.play(); if (p && p.catch) p.catch(function () {});
       sound.classList.add('on'); soundT.textContent = 'mute'; sound.setAttribute('aria-label', 'Mute the tour');
-      if (!tourCounted) { tourCounted = true; track('video_play'); }
     }
     function soundOff() { tv.muted = true; sound.classList.remove('on'); soundT.textContent = 'tap for sound'; sound.setAttribute('aria-label', 'Play the tour with sound'); }
     sound.addEventListener('click', function () { if (tv.muted) soundOn(); else soundOff(); });
@@ -517,7 +504,6 @@
     lp.replaceWith(v);
     if (tv && !tv.muted) { tv.muted = true; if (sound) { sound.classList.remove('on'); soundT.textContent = 'tap for sound'; } }
     var p = v.play(); if (p && p.catch) p.catch(function () {});
-    track('view', 'lesson-home');
   });
 
   /* ================= next goal: your first song ================= */

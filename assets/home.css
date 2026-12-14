@@ -26,6 +26,9 @@ h1,h2,h3{margin:0}
 
 /* ---------- type ---------- */
 .h1{font-style:italic;font-weight:850;font-size:clamp(40px,6.1vw,80px);line-height:1.03;letter-spacing:-.032em;margin-top:26px}
+/* 14 Dec: two typefaces, like the CyberFlow academy headline, in Noodle colours: heavy SF Pro italic, then Instrument Serif italic in pink */
+.h1-serif{display:block;font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:1.26em;line-height:.98;letter-spacing:-.014em;color:var(--pink);margin-top:.02em}
+.h1-serif .sq{background-size:24px 8px;padding-bottom:.08em}
 .h2{font-style:italic;font-weight:850;font-size:clamp(31px,4.3vw,54px);line-height:1.07;letter-spacing:-.026em}
 .h3{font-style:italic;font-weight:800;font-size:clamp(21px,2.2vw,25px);line-height:1.2;letter-spacing:-.015em;margin-top:6px}
 .h1 em,.h2 em,.asked-big em,.letter-big em,.plan-free em{color:var(--pink);font-style:italic}
