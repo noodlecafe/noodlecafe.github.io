@@ -164,3 +164,10 @@ The user: "I clicked save the PDF, I'm going. There's no incentive, no pop up...
 - **Live YouTube numbers:** elements with `data-yt` / `data-yt-v` are filled from `go.noodlecafemusic.com/yt?v=<ids>` (channel subs + views, views per video; cached 6 h; always rounded down). It needs the worker secret `YT_KEY` (YouTube Data API v3 key): `cd ~/noodle-counter && npx wrangler secret put YT_KEY`. Without it the typed-in numbers stay.
 - **Page title:** "Noodlecafé Sessions | Learn Music in the Right Order 🍜".
 - Local preview: `python ../serve_site.py <website> 8797` (supports video seeking; `python -m http.server` does not).
+
+### 14 Dec 2026, round 6: Noodle Pulse (tracking) + two-typeface headline
+- **The reels tracking is gone.** Cloudflare blocked D1 reads because the old dashboard ran full-table GROUP BY queries on every refresh. The old `events` table was exported to `counter/backup/reels_events_2026-12-14.sql` (14,247 rows) and dropped. `/dm` and `/pdf` links still redirect but are no longer counted. Only the home page is tracked now.
+- **`assets/pulse.js`** (port of CyberFlow Pulse) posts events to `go.noodlecafemusic.com/e` → D1 table `pulse`. The dashboard (`dashboard/`, http://localhost:8790) pulls only new rows. Clicks are named by `data-pt="..."` (not `data-t`, which is the tour chapter time). Anything unnamed shows up as `other:<text>`, so name new buttons.
+- **Links:** description `?v=<tag>`, pinned comment `?v=<tag>&at=pin`, channel page `?s=yt-channel`. `?pulse=off` stops counting you in that browser, `?pulse=on` undoes it, and `?pulse=test` marks your visit as a test.
+- **Join links:** home.js builds `/go?…&src=<pulse source>&sid=<visit id>&o=t7`. The Worker logs a `go` row itself, so "Start free" clicks count even when an ad blocker stops pulse.js.
+- **Headline:** the second line is pink *Instrument Serif* italic (Google Fonts), under the heavy SF Pro first line, like the CyberFlow academy title.
