@@ -21,16 +21,37 @@
   if (!src) src = 'direct';
   try { sessionStorage.setItem('nc_src', src); } catch (e) {}
   var local = /^(localhost|127\.|\[::1\]|$)/.test(location.hostname);
-  function track(ev) {
-    var body = JSON.stringify({ ev: ev, sheet: 'yt', page: 'home', src: src });
+  function track(ev, page) {
+    var body = JSON.stringify({ ev: ev, sheet: 'yt', page: page || 'home', src: src });
     if (local) { try { console.log('[counter test]', ev, src); } catch (e) {} return; }
     try { if (navigator.sendBeacon && navigator.sendBeacon(COUNTER + '/e', body)) return; } catch (e) {}
     try { fetch(COUNTER + '/e', { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }); } catch (e) {}
   }
-  $$('a[data-join]').forEach(function (a) {
-    a.href = COUNTER + '/go?s=yt&p=' + encodeURIComponent(a.getAttribute('data-medium') || 'home') + '&src=' + encodeURIComponent(src) + '&pg=home';
-  });
+  function joinHref(medium) { return COUNTER + '/go?s=yt&p=' + encodeURIComponent(medium || 'home') + '&src=' + encodeURIComponent(src) + '&pg=home&o=t7'; }
+  $$('a[data-join]').forEach(function (a) { a.href = joinHref(a.getAttribute('data-medium')); });
   track('view');
+
+  /* ================= live YouTube numbers (counter /yt, cached 6 h; the typed-in numbers stay if it fails) ================= */
+  (function () {
+    var vEls = $$('[data-yt-v]'), ids = vEls.map(function (e) { return e.getAttribute('data-yt-v'); });
+    if (!window.fetch || !$('[data-yt]')) return;
+    var down = function (n, step) { return Math.floor(n / step) * step; };
+    var short = function (n) {                       // always rounded DOWN, so the page never overstates
+      if (n >= 1e6) return (Math.floor(n / 1e5) / 10) + 'M';
+      if (n >= 1e3) return Math.floor(n / 1e3) + 'k';
+      return String(n);
+    };
+    fetch(COUNTER + '/yt?v=' + ids.join(',')).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok || !d.views || !d.subs) return;
+      $$('[data-yt="views"]').forEach(function (e) { e.textContent = short(d.views) + '+'; });
+      $$('[data-yt="views-k"]').forEach(function (e) { e.textContent = short(d.views); });
+      $$('[data-yt="subs"]').forEach(function (e) { e.textContent = down(d.subs, 100).toLocaleString('en-US'); });
+      vEls.forEach(function (e) {
+        var n = d.videos && d.videos[e.getAttribute('data-yt-v')];
+        if (n >= 1000) e.textContent = short(n) + ' views';
+      });
+    }).catch(function () {});
+  })();
 
   /* ================= header + dock ================= */
   var top = $('#top'), dock = $('#dock');
@@ -67,8 +88,8 @@
     }
     hookTrack(tr);
     if (tv.textTracks) tv.textTracks.addEventListener && tv.textTracks.addEventListener('addtrack', function (e) { hookTrack(e.track); });
-    function soundOn() {
-      tv.muted = false; tv.currentTime = 0; userPaused = false;
+    function soundOn(at) {
+      tv.muted = false; tv.currentTime = typeof at === 'number' ? at : 0; userPaused = false;
       var p = tv.play(); if (p && p.catch) p.catch(function () {});
       sound.classList.add('on'); soundT.textContent = 'mute'; sound.setAttribute('aria-label', 'Mute the tour');
       if (!tourCounted) { tourCounted = true; track('video_play'); }
@@ -89,6 +110,56 @@
         });
       }, { threshold: 0.15 }).observe(tv);
     }
+
+    /* play bar: play/pause, a seek bar with chapter ticks, and "skip to" chapters (picking one turns the sound on) */
+    var tbPlay = $('#tbPlay'), tbTrack = $('#tbTrack'), tbFill = $('#tbFill'), tbKnob = $('#tbKnob'), tbTime = $('#tbTime');
+    var chapBtns = $$('#chaps button'), CH = chapBtns.map(function (b) { return parseFloat(b.getAttribute('data-t')); });
+    var dur = function () { return isFinite(tv.duration) && tv.duration > 0 ? tv.duration : 136; };
+    var mmss = function (t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); };
+    function paint() {
+      var k = Math.min(1, tv.currentTime / dur());
+      if (tbFill) tbFill.style.width = (k * 100) + '%';
+      if (tbKnob) tbKnob.style.left = (k * 100) + '%';
+      if (tbTime) tbTime.textContent = mmss(tv.currentTime) + ' / ' + mmss(dur());
+      if (tbTrack) { tbTrack.setAttribute('aria-valuenow', String(Math.round(tv.currentTime))); tbTrack.setAttribute('aria-valuetext', mmss(tv.currentTime)); tbTrack.setAttribute('aria-valuemax', String(Math.round(dur()))); }
+      var on = 0; CH.forEach(function (t, i) { if (tv.currentTime >= t - 0.25) on = i; });
+      chapBtns.forEach(function (b, i) { b.classList.toggle('on', i === on); });
+    }
+    var raf = null;
+    function loop() { paint(); raf = tv.paused ? null : requestAnimationFrame(loop); }
+    tv.addEventListener('play', function () { if (tbPlay) { tbPlay.classList.remove('paused'); tbPlay.setAttribute('aria-label', 'Pause the tour'); } if (!raf) raf = requestAnimationFrame(loop); });
+    tv.addEventListener('pause', function () { if (tbPlay) { tbPlay.classList.add('paused'); tbPlay.setAttribute('aria-label', 'Play the tour'); } paint(); });
+    var marked = false;
+    function marks() {
+      if (marked || !tbTrack || !tbTrack.children[0]) return; marked = true;
+      CH.forEach(function (t) { if (t > 0) { var m = document.createElement('b'); m.className = 'tb-mark'; m.style.left = (t / dur() * 100) + '%'; tbTrack.children[0].appendChild(m); } });
+    }
+    if (tv.readyState >= 1) marks();
+    tv.addEventListener('loadedmetadata', function () { marks(); paint(); });
+    tv.addEventListener('seeked', paint);
+    if (tbPlay) tbPlay.addEventListener('click', function () {
+      if (tv.paused) { userPaused = false; var p = tv.play(); if (p && p.catch) p.catch(function () {}); } else { tv.pause(); userPaused = true; }
+    });
+    function seekTo(t, withSound) {
+      t = Math.max(0, Math.min(dur() - 0.1, t));
+      if (withSound && tv.muted) soundOn(t);
+      else { tv.currentTime = t; if (tv.paused && !userPaused) { var p = tv.play(); if (p && p.catch) p.catch(function () {}); } }
+      paint();
+    }
+    chapBtns.forEach(function (b, i) { b.addEventListener('click', function () { userPaused = false; seekTo(CH[i], true); }); });
+    if (tbTrack) {
+      var dragging = false;
+      var atX = function (e) { var r = tbTrack.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur(); };
+      tbTrack.addEventListener('pointerdown', function (e) { dragging = true; tbTrack.classList.add('drag'); try { tbTrack.setPointerCapture(e.pointerId); } catch (x) {} tv.currentTime = atX(e); paint(); });
+      tbTrack.addEventListener('pointermove', function (e) { if (dragging) { tv.currentTime = atX(e); paint(); } });
+      var up = function (e) { if (!dragging) return; dragging = false; tbTrack.classList.remove('drag'); seekTo(atX(e), true); };
+      tbTrack.addEventListener('pointerup', up); tbTrack.addEventListener('pointercancel', function () { dragging = false; tbTrack.classList.remove('drag'); });
+      tbTrack.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); seekTo(tv.currentTime + (e.key === 'ArrowRight' ? 5 : -5), false); }
+        if (e.key === 'Home') { e.preventDefault(); seekTo(0, false); }
+      });
+    }
+    paint();
   }
 
   /* ================= sound engine (piano + plucked string, made live) ================= */
@@ -145,25 +216,25 @@
 
   /* ================= the path ================= */
   var STEPS = [
-    { pct: 0.34, label: '33% there', kicker: 'Step 1 · Understand', title: 'Finally understand the music you play.',
+    { pct: 0.2, label: '20% there', kicker: 'Step 1 · Understand', title: 'Finally understand the music you play.',
       text: 'Notes, scales, chords, keys and your ears, from zero. Three short courses, plus guitar guides if that\'s your thing.',
       cards: [
-        { cover: 'c-theory-1', icon: 'theory-1-fundamentals', t: 'Theory 1 · Fundamentals', m: '24 video lessons · 9 cheat sheets', ch: ['Sound to Song', 'The Musician\'s Mindset', 'Train Your Ears'] },
-        { cover: 'c-theory-2', icon: 'theory-2-melody', t: 'Theory 2 · Melody', m: '16 video lessons · 2 cheat sheets', ch: ['Scales and Modes', 'Beyond Major and Minor', 'Shaping a Melody'] },
-        { cover: 'c-theory-3', icon: 'theory-3-harmony', t: 'Theory 3 · Harmony', m: '27 video lessons · 4 cheat sheets', ch: ['Chords in a Key', 'Melody Meets Harmony', 'Color Chords', 'Sevenths and Sixths', 'Extended Chords', '*The Final Project'] },
-        { cover: null, icon: 'guitar-guides', t: 'Guitar Guides', m: '11 guides', ch: ['Fretboard Fluency', 'Every note in 7 tunings', 'The guitar theory cheatsheet'] }
+        { k: 'theory-1', cover: 'cv-theory-1', icon: 'theory-1-fundamentals', t: 'Theory 1 · Fundamentals', m: '24 video lessons · 9 cheat sheets', ch: ['Sound to Song', 'The Musician\'s Mindset', 'Train Your Ears'] },
+        { k: 'theory-2', cover: 'cv-theory-2', icon: 'theory-2-melody', t: 'Theory 2 · Melody', m: '16 video lessons · 2 cheat sheets', ch: ['Scales and Modes', 'Beyond Major and Minor', 'Shaping a Melody'] },
+        { k: 'theory-3', cover: 'cv-theory-3', icon: 'theory-3-harmony', t: 'Theory 3 · Harmony', m: '27 video lessons · 4 cheat sheets', ch: ['Chords in a Key', 'Melody Meets Harmony', 'Color Chords', 'Sevenths and Sixths', 'Extended Chords', '*The Final Project'] },
+        { k: 'guitar', cover: null, icon: 'guitar-guides', t: 'Guitar Guides', m: '11 printable guides', ch: ['Fretboard Fluency', 'Every note in 7 tunings', 'The guitar theory cheatsheet'] }
       ] },
-    { pct: 0.68, label: '66% there', kicker: 'Step 2 · Create', title: 'Write songs that sound like you.',
+    { pct: 0.4, label: '40% there', kicker: 'Step 2 · Create', title: 'Write songs that sound like you.',
       text: 'Ideas, chords, melody, hooks, structure and lyrics, one piece at a time. It ends with you writing a whole song from scratch.',
       cards: [
-        { wide: true, cover: 'c-songs', icon: 'write-better-songs', t: 'Write Better Songs', m: '54 video lessons · 18 worksheets and cheat sheets', ch: ['Just Enough Theory', 'Ideas and Creativity', 'Chord Progressions That Work', 'Melody and Hooks', 'Song Structure', 'Lyrics That Say Something', 'Rhyme, Rhythm and Prosody', 'Arranging and Demoing', 'Finish and Grow', '*Final Project: A Song From Scratch'] }
+        { wide: true, k: 'songs', cover: 'cv-songs', icon: 'write-better-songs', t: 'Write Better Songs', m: '54 video lessons · 18 worksheets and cheat sheets', ch: ['Just Enough Theory', 'Ideas and Creativity', 'Chord Progressions That Work', 'Melody and Hooks', 'Song Structure', 'Lyrics That Say Something', 'Rhyme, Rhythm and Prosody', 'Arranging and Demoing', 'Finish and Grow', '*Final Project: A Song From Scratch'] }
       ] },
-    { pct: 1, label: '100%. that\'s a song 🎉', kicker: 'Step 3 · Produce', title: 'Record and mix it on your own computer.',
+    { pct: 0.6, label: '60% there', kicker: 'Step 3 · Produce', title: 'Record and mix it on your own computer.',
       text: 'Reaper from the very first click: recording, MIDI, editing, mixing and finishing. You end with your own song, recorded and mixed.',
       cards: [
-        { wide: true, cover: 'c-daw', icon: 'master-your-daw', t: 'Master Your DAW', m: '32 video lessons · 11 downloads', ch: ['Meet Reaper', 'Getting Around', 'Tracks and Recording Audio', 'MIDI and Virtual Instruments', 'Editing Like a Pro', 'Mixing Basics', 'Space, Routing and Automation', '*Finishing and the Final Project'] }
+        { wide: true, k: 'daw', cover: 'cv-daw', icon: 'master-your-daw', t: 'Master Your DAW', m: '32 video lessons · 11 downloads', ch: ['Meet Reaper', 'Getting Around', 'Tracks and Recording Audio', 'MIDI and Virtual Instruments', 'Editing Like a Pro', 'Mixing Basics', 'Space, Routing and Automation', '*Finishing and the Final Project'] }
       ] },
-    { pct: 1, label: '+ tools for every step', kicker: 'Plus · the tools', title: '12 tools in your browser. No installs.',
+    { pct: 0.8, label: '80% there', kicker: 'Plus · the tools', title: '12 tools in your browser. No installs.',
       text: 'NoodleHub is the thing I\'m most proud of. Plus NoodleSplit to pull any song apart, and flashcards so the theory actually sticks.',
       tiles: [
         ['🎹', 'Chord finder', 'click notes, it names the chord'], ['🧭', 'Scale explorer', 'major, modes, and ones you\'ve never heard of'],
@@ -174,7 +245,7 @@
         ['🎸', 'Guitar chord library', 'diagrams and audio'], ['🗺️', 'Fretboard visualizer', 'any scale across the whole neck'],
         ['@noodlesplit', 'NoodleSplit', 'split a song into vocals, drums, bass and the rest'], ['@flashcards', 'Flashcards', 'theory you actually remember']
       ] },
-    { pct: 1, label: '+ people for every step', kicker: 'Plus · the people', title: 'A café full of people making music.',
+    { pct: 1, label: '100%. that\'s a song 🎉', kicker: 'Plus · the people', title: 'A café full of people making music.',
       text: 'Ask anything, post what you\'re making, get honest feedback. And yes, there\'s a chill zone.',
       tiles: [
         ['@the-cafe', 'The Café', 'questions, feedback, what you\'re working on'], ['@chat', 'Chat', 'hang out with the others'],
@@ -206,9 +277,10 @@
     var s = STEPS[i], h = '<div class="p-head"><p class="kicker">' + esc(s.kicker) + '</p><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>';
     if (s.cards) {
       h += '<div class="cards' + (s.cards[0].wide ? ' cards-wide' : '') + '">' + s.cards.map(function (c) {
-        var cover = c.cover ? '<img src="/assets/home/' + c.cover + '.webp" alt="" width="640" height="360" loading="lazy">'
+        var cover = c.cover ? '<picture class="cv"><source srcset="/assets/home/' + c.cover + '.png" media="(prefers-reduced-motion: reduce)"><img src="/assets/home/' + c.cover + '.gif" alt="" width="192" height="108" loading="lazy"></picture>'
           : '<div class="cover-fb" aria-hidden="true"><img src="/assets/icons/' + c.icon + '.png" alt="" width="64" height="64"></div>';
-        return '<article class="card' + (c.wide ? ' card-wide' : '') + '">' + cover + '<div class="card-b"><p class="card-t"><img src="/assets/icons/' + c.icon + '.png" alt="" width="26" height="26"><b>' + esc(c.t) + '</b></p><p class="card-m">' + esc(c.m) + '</p>' + chips(c.ch) + '</div></article>';
+        return '<article class="card' + (c.wide ? ' card-wide' : '') + '" data-course="' + c.k + '">' + cover + '<div class="card-b"><p class="card-t"><img src="/assets/icons/' + c.icon + '.png" alt="" width="26" height="26"><b>' + esc(c.t) + '</b></p><p class="card-m">' + esc(c.m) + '</p>' + chips(c.ch) +
+          '<button type="button" class="see" data-course="' + c.k + '">' + (c.k === 'guitar' ? 'See all 11 guides' : 'See every lesson') + ' <span aria-hidden="true">→</span></button></div></article>';
       }).join('') + '</div>';
     } else {
       h += '<div class="tiles">' + s.tiles.map(function (t) {
@@ -240,6 +312,68 @@
     });
   });
   if (panel && rows.length) { select(0); window.addEventListener('resize', function () { var a = rows.findIndex(function (r) { return r.getAttribute('aria-selected') === 'true'; }); placeHint(a); }); }
+
+  /* ================= what's inside a course (click a card) ================= */
+  var dlg = $('#course'), coursesData = null;
+  function loadCourses() {
+    if (coursesData) return Promise.resolve(coursesData);
+    return fetch('/assets/home/courses.json').then(function (r) { return r.json(); }).then(function (d) { coursesData = d; return d; });
+  }
+  function renderCourse(k, d) {
+    var c = d[k]; if (!c) return '';
+    var recaps = c.dl.filter(function (x) { return /^Recap Cards/.test(x); });
+    var other = c.dl.filter(function (x) { return !/^Recap Cards/.test(x); });
+    var meta = [];
+    if (c.videos) meta.push(c.videos + ' video lessons');
+    if (c.dl.length) meta.push(c.dl.length + (c.videos ? ' downloads' : ' printable guides'));
+    var h = '<header class="cd-head">' +
+      (c.cover ? '<img class="cd-cover" src="/assets/home/' + c.cover + (reduce ? '.png' : '.gif') + '" alt="" width="192" height="108">'
+               : '<div class="cd-cover cd-cover-fb"><img src="/assets/icons/' + c.icon + '.png" alt="" width="56" height="56"></div>') +
+      '<div class="cd-hd"><p class="kicker">What\'s inside</p><h3 id="cdTitle">' + esc(c.t) + '</h3><p class="cd-meta">' + meta.join(' · ') + '</p></div></header><div class="cd-body">';
+    var part = '';
+    c.ch.forEach(function (ch) {
+      if (ch.part && ch.part !== part) { part = ch.part; h += '<p class="cd-part">' + esc(part) + '</p>'; }
+      h += '<section class="cd-ch"><h4><span class="cd-n">' + esc(ch.n) + '</span><span class="cd-t">' + esc(ch.t) + '</span><small>' + ch.l.length + ' lessons</small></h4><ol>' + ch.l.map(function (l) {
+        return '<li' + (l.free ? ' class="free"' : '') + '><span class="n">' + esc(l.n) + '</span><span class="t">' + esc(l.t) + '</span>' +
+          (l.free ? '<a href="#lesson" class="free-tag" data-close>watch it free ▶</a>' : '') + '</li>';
+      }).join('') + '</ol></section>';
+    });
+    if (c.dl.length) {
+      h += '<section class="cd-ch cd-dl"><h4><span class="cd-t">' + (c.videos ? 'Downloads' : 'The guides') + '</span><small>PDF</small></h4><ul>' +
+        other.map(function (x) { return '<li><span class="pdf" aria-hidden="true">PDF</span><span class="t">' + esc(x) + '</span></li>'; }).join('') +
+        (recaps.length ? '<li><span class="pdf" aria-hidden="true">PDF</span><span class="t">Recap cards for every chapter <small>×' + recaps.length + '</small></span></li>' : '') + '</ul></section>';
+    }
+    h += '</div><footer class="cd-foot"><a class="btn" href="' + joinHref('course-' + k) + '">Start 7 days free <span aria-hidden="true">→</span></a><span class="aside">*all five courses, from day one</span></footer>';
+    return h;
+  }
+  function openCourse(k) {
+    if (!dlg) return;
+    loadCourses().then(function (d) {
+      var inner = $('.cd-in', dlg);
+      inner.innerHTML = renderCourse(k, d);
+      document.documentElement.classList.add('modal-open');
+      if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+      var b = $('.cd-body', dlg); if (b) b.scrollTop = 0;
+      var x = $('.cd-x', dlg); if (x) x.focus({ preventScroll: true });
+    }).catch(function () {});
+  }
+  function closeCourse() {
+    if (!dlg) return;
+    if (typeof dlg.close === 'function') { if (dlg.open) dlg.close(); } else { dlg.removeAttribute('open'); document.documentElement.classList.remove('modal-open'); }
+  }
+  if (dlg) {
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target.closest('[data-close]')) closeCourse();
+    });
+    dlg.addEventListener('close', function () { document.documentElement.classList.remove('modal-open'); });
+  }
+  if (panel) {
+    panel.addEventListener('click', function (e) {
+      var card = e.target.closest('[data-course]');
+      if (card && !e.target.closest('a')) openCourse(card.getAttribute('data-course'));
+    });
+    panel.addEventListener('pointerover', function (e) { if (e.target.closest('[data-course]')) loadCourses().catch(function () {}); });
+  }
 
   /* ================= chord finder ================= */
   var pianoEl = $('#piano');
@@ -378,12 +512,12 @@
   var lp = $('#lessonPlay');
   if (lp) lp.addEventListener('click', function () {
     var v = document.createElement('video');
-    v.src = '/lesson/why-chords-pull/why-chords-pull.mp4'; v.poster = '/lesson/why-chords-pull/poster.jpg';
+    v.src = '/lesson/what-makes-a-hook/what-makes-a-hook.mp4'; v.poster = '/lesson/what-makes-a-hook/poster.jpg';
     v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('controlslist', 'nodownload noplaybackrate'); v.setAttribute('disablepictureinpicture', '');
     lp.replaceWith(v);
     if (tv && !tv.muted) { tv.muted = true; if (sound) { sound.classList.remove('on'); soundT.textContent = 'tap for sound'; } }
     var p = v.play(); if (p && p.catch) p.catch(function () {});
-    track('lesson');
+    track('view', 'lesson-home');
   });
 
   /* ================= next goal: your first song ================= */
