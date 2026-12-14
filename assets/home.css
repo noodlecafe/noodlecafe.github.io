@@ -533,7 +533,7 @@ html.modal-open{overflow:hidden}
   .row{grid-template-columns:24px auto 1fr;gap:10px;padding:11px 9px}
   .row em{font-size:13px}
   .dock{width:calc(100% - 24px);justify-content:space-between;font-size:13px;gap:10px;padding:8px 8px 8px 14px}
-  .dock .dk-x{display:none}
+  
   .path-grid{gap:22px}
   .song{display:flex;align-items:center;justify-content:center;gap:16px}
   .gtr{width:62px;margin:0}
@@ -559,3 +559,4 @@ html.modal-open{overflow:hidden}
   html{scroll-behavior:auto}
   .logo img,.l-bw{animation:none!important}
 }
+@media (max-width:359px){.dock .dk-x{display:none}}
