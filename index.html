@@ -2,180 +2,449 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noodlecafé Sessions · music theory, made small</title>
-<meta name="description" content="Free cheat sheets from the Noodlecafé reels, and 197 short lessons that make music theory click on your instrument. Try it 14 days free.">
-<meta property="og:title" content="Noodlecafé · Finally understand the music you play">
-<meta property="og:description" content="Free cheat sheets from the reels, plus 197 lessons inside Noodlecafé Sessions.">
-<meta property="og:image" content="https://noodlecafe.github.io/assets/og.jpg">
-<meta property="og:url" content="https://noodlecafe.github.io/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noodlecafé Sessions · music, in the right order</title>
+<meta name="description" content="You don't need more music tutorials. You need them in order. 153 short video lessons on theory, songwriting and recording your own songs, 12 music tools in your browser, and a café of people making music. 14 days free.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Noodlecafé Sessions · You need them in order.">
+<meta property="og:description" content="Theory, songwriting and recording your own songs, one short lesson at a time. 14 days free.">
+<meta property="og:image" content="https://noodlecafemusic.com/assets/home/og.jpg">
+<meta property="og:url" content="https://noodlecafemusic.com/">
+<link rel="canonical" href="https://noodlecafemusic.com/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=f808ea3d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="/assets/home.css?v=1">
+<script src="/assets/px.js" defer></script>
 </head>
-<body data-page="home">
+<body data-page="home" data-sheet="yt">
+<!--
+  oh hey, you're reading the source. 🍜
+  here's a free loop for your trouble: Am  F  C  G  (that's vi IV I V in C).
+  now go write something.
+-->
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/logo.png" alt=""><span>Noodle<span class="pink">café</span></span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="/free/">Cheat sheets</a>
-      <a class="hide-s" href="#play">Play</a>
-      <a class="hide-s" href="#inside">Lessons</a>
-      <a class="hide-s" href="#about">About</a>
-      <a class="btn btn-pink" data-join data-medium="home_nav" href="https://whop.com/noodlehub/join-nc/">Join · 14 days free</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arr-down" viewBox="0 0 80 70"><path d="M8 8 C 40 4, 64 22, 62 56" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M50 46 L 62 60 L 72 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arr-left" viewBox="0 0 90 50"><path d="M84 30 C 62 44, 34 42, 12 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M12 38 L 9 18 L 29 14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="yt" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.2-4.2z" fill="#fff"/></symbol>
+    <symbol id="thumb" viewBox="0 0 24 24"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 7.9 6 8.4 6 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<a class="strip" data-join data-medium="strip" href="https://whop.com/noodlehub/join-nc/">
+  <span class="wrap strip-in">
+    <span>🍜 Found me on YouTube? <b>Your first 14 days are on me.</b></span>
+    <span class="strip-go">start free <span aria-hidden="true">→</span></span>
+  </span>
+</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Noodlecafé, back to top"><img src="/assets/logo.png" alt="" width="34" height="34"><span>Noodle<em>café</em></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#path">The path</a>
+      <a href="#play">Try it</a>
+      <a href="#lesson">Free lesson</a>
+      <a href="#pricing">Pricing</a>
     </nav>
+    <a class="btn btn-sm" data-join data-medium="nav" href="https://whop.com/noodlehub/join-nc/">Start free</a>
   </div>
 </header>
 
 <main>
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-art">
+
+<!-- ============ hero ============ -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <a class="hi" href="https://www.youtube.com/@NoodlesCafe" rel="noopener" target="_blank">
+      <img src="/assets/logo.png" alt="" width="30" height="30">
+      <span><b>Hey, it's Noodle</b> 👋</span>
+      <span class="hi-sep" aria-hidden="true"></span>
+      <svg class="hi-yt" aria-hidden="true"><use href="#yt"/></svg>
+      <span><b>670k+</b> views on YouTube</span>
+    </a>
+    <h1 class="h1">You don't need more tutorials. <br><em class="sq">You need them in order.</em></h1>
+    <p class="lead">Everything I know about making music, in the order I wish someone had handed it to me. Understand it, write your own songs, then record them. 153 short lessons, 12 tools, and a café full of people making music next to you.</p>
+    <div class="cta">
+      <a class="btn btn-lg" data-join data-medium="hero" href="https://whop.com/noodlehub/join-nc/">Start 14 days free <span aria-hidden="true">→</span></a>
+      <button class="btn btn-ghost btn-lg" type="button" id="tourBtn"><span class="play" aria-hidden="true"></span>Watch the 2-min tour</button>
+    </div>
+    <p class="terms">Free for 14 days, then $4.99 your first month and $9.99/month after. Cancel anytime.</p>
+  </div>
+
+  <div class="wrap stage-wrap">
+    <figure class="stage" id="tour">
+      <div class="float f-order" aria-hidden="true">
+        <p class="f-k">Learn it in this order</p>
+        <ol>
+          <li><i>1</i><span>Understand</span><em>theory</em></li>
+          <li><i>2</i><span>Create</span><em>your songs</em></li>
+          <li class="on"><i>3</i><span>Produce</span><em>record + mix</em></li>
+        </ol>
+      </div>
+      <div class="float f-chords" aria-hidden="true">
+        <div class="ck"><small>I</small><b>C</b></div><div class="ck"><small>V</small><b>G</b></div><div class="ck"><small>vi</small><b>Am</b></div><div class="ck"><small>IV</small><b>F</b></div>
+      </div>
+      <p class="float f-note aside" aria-hidden="true"><span>*psst… this is literally everything inside</span><svg class="arr"><use href="#arr-down"/></svg></p>
       <div class="frame">
-        <img src="/assets/diagram_12notes.jpg" alt="The 12-note fretboard map" width="800" height="1000">
-        <div class="chip a"><small>THE STRING CODE</small><b>5 5 5 <span class="pink">4</span> 5</b></div>
-        <div class="chip b"><small>IN EVERY KEY</small><b class="pink">I · IV · V</b></div>
-        <div class="pill">12 notes. That's it.</div>
+        <video id="tourVideo" src="/join/look-inside.mp4" poster="/join/thumb_youtube.jpg" muted autoplay loop playsinline preload="metadata" width="1280" height="720" aria-label="Noodle walks you through everything inside Noodlecafé Sessions" controlslist="nodownload noplaybackrate" disablepictureinpicture>
+          <track kind="captions" src="/assets/home/tour.vtt" srclang="en" label="English" default>
+        </video>
+        <p class="caps" id="caps" aria-hidden="true"></p>
+        <button class="sound" id="sound" type="button" aria-label="Play the tour with sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-t">tap for sound</span></button>
       </div>
-    </div>
-    <div class="hero-copy">
-      <div class="kicker">Music theory, made small</div>
-      <h1>Finally understand the <span class="pink">music you play.</span></h1>
-      <p class="lead">Every big thing in music is smaller than it looks. Our reels show you in 60 seconds. Inside, each one becomes a full lesson you can use tonight.</p>
-      <div class="stats"><span><b>19.3K</b> followers</span><span><b>197</b> lessons</span><span><b>14 days</b> free</span></div>
-      <div class="row">
-        <a class="btn btn-pink btn-big" data-join data-medium="home_hero" href="https://whop.com/noodlehub/join-nc/">Start 14 days free</a>
-        <a class="btn btn-ghost btn-big" href="/free/">Free cheat sheets</a>
-      </div>
-      <div class="socials">
-        <a class="social" href="https://www.youtube.com/@NoodlesCafe" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8336F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg>YouTube</a>
-        <a class="social" href="https://www.instagram.com/noodlecaffe/" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8336F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram</a>
-      </div>
-    </div>
+    </figure>
+    <ul class="promise">
+      <li><b>Start from zero</b><span>no theory, no reading music</span></li>
+      <li><b>Short lessons</b><span>3 to 5 minutes each</span></li>
+      <li><b>A real person</b><span>I reply to your recordings</span></li>
+    </ul>
   </div>
 </section>
 
-<div class="wrap"><div class="rule"></div></div>
-
-<section>
+<!-- ============ you know me ============ -->
+<section class="sec known">
   <div class="wrap">
-    <div class="band">
-      <div class="band-copy">
-        <div class="kicker">Free cheat sheets</div>
-        <h2>One page per reel.<br>Print it, keep it.</h2>
-        <p class="lead">The diagram from every reel as a clean, printable PDF. Free, no sign-up.</p>
-        <div><a class="btn btn-ink" href="/free/">Get the cheat sheets</a></div>
-        <div class="fine">3 sheets · a new one with every reel</div>
-      </div>
-      <div class="band-pics">
-        <img src="/assets/sheet_12notes.png" alt="12-note fretboard map sheet" loading="lazy" width="910" height="1287">
-        <img src="/assets/sheet_onestring.png" alt="5 5 5 4 5 sheet" loading="lazy" width="910" height="1287">
-        <img src="/assets/sheet_3things.png" alt="Theory is only 3 things sheet" loading="lazy" width="910" height="1287">
-      </div>
+    <div class="head">
+      <p class="kicker">On YouTube</p>
+      <h2 class="h2">You probably know me <em>from these.</em></h2>
+      <p class="sub">Ten videos, all free. 670k views and 6,100 of you hit subscribe in about two months (thank you, seriously). Sessions is everything that doesn't fit in five minutes.</p>
+    </div>
+    <div class="thumbs">
+      <a class="thumb" href="https://www.youtube.com/watch?v=sDclqONL14o" target="_blank" rel="noopener"><span class="tv"><img src="https://i.ytimg.com/vi/sDclqONL14o/maxresdefault.jpg" data-alt="https://i.ytimg.com/vi/sDclqONL14o/hqdefault.jpg" alt="" width="640" height="360" loading="lazy"><i>4:30</i></span><b>The Entire Guitar Explained in 282 Seconds.</b><span>205k views</span></a>
+      <a class="thumb" href="https://www.youtube.com/watch?v=2XuX6uDT1qg" target="_blank" rel="noopener"><span class="tv"><img src="https://i.ytimg.com/vi/2XuX6uDT1qg/maxresdefault.jpg" data-alt="https://i.ytimg.com/vi/2XuX6uDT1qg/hqdefault.jpg" alt="" width="640" height="360" loading="lazy"><i>5:23</i></span><b>The Entire Music Theory You Need in 320 Seconds.</b><span>167k views</span></a>
+      <a class="thumb" href="https://www.youtube.com/watch?v=paPN2OXYZbY" target="_blank" rel="noopener"><span class="tv"><img src="https://i.ytimg.com/vi/paPN2OXYZbY/maxresdefault.jpg" data-alt="https://i.ytimg.com/vi/paPN2OXYZbY/hqdefault.jpg" alt="" width="640" height="360" loading="lazy"><i>3:28</i></span><b>The Entire Music-Making Roadmap (Beginner → First Song)</b><span>84k views</span></a>
+      <a class="thumb" href="https://www.youtube.com/watch?v=oOHRPx6MnpI" target="_blank" rel="noopener"><span class="tv"><img src="https://i.ytimg.com/vi/oOHRPx6MnpI/maxresdefault.jpg" data-alt="https://i.ytimg.com/vi/oOHRPx6MnpI/hqdefault.jpg" alt="" width="640" height="360" loading="lazy"><i>5:46</i></span><b>The Entire Music Production Process in 345s.</b><span>65k views</span></a>
+      <a class="thumb" href="https://www.youtube.com/watch?v=ZDcpwoBC7sw" target="_blank" rel="noopener"><span class="tv"><img src="https://i.ytimg.com/vi/ZDcpwoBC7sw/maxresdefault.jpg" data-alt="https://i.ytimg.com/vi/ZDcpwoBC7sw/hqdefault.jpg" alt="" width="640" height="360" loading="lazy"><i>5:07</i></span><b>The Entire Hit Songwriting Formula in 320 Seconds</b><span>53k views</span></a>
+      <a class="thumb" href="https://www.youtube.com/watch?v=_XfoSd1dl40" target="_blank" rel="noopener"><span class="tv"><img src="https://i.ytimg.com/vi/_XfoSd1dl40/maxresdefault.jpg" data-alt="https://i.ytimg.com/vi/_XfoSd1dl40/hqdefault.jpg" alt="" width="640" height="360" loading="lazy"><i>5:05</i><u>new</u></span><b>The Entire Piano Explained in 304 Seconds.</b><span>just came out</span></a>
     </div>
   </div>
 </section>
 
-<section id="play" style="padding-top:24px">
+<!-- ============ the gap ============ -->
+<section class="sec gap">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">Play with it</div>
-      <h2>Tap any note. <span class="mark">Hear it.</span></h2>
-      <p class="lead">The guitar only has 12 notes. Tap one and every place it lives on the first 12 frets lights up.</p>
+    <div class="head">
+      <p class="kicker">Real talk</p>
+      <h2 class="h2">Five minutes gives you the map. <em>Not the trip.</em></h2>
+      <p class="sub">These are real comments from under my videos. And honestly? They're right.</p>
     </div>
-    <div class="fb-wrap">
-      <div class="fb-scroll"><div class="fb" id="fretboard" role="group" aria-label="Playable guitar fretboard, frets 0 to 12"></div></div>
-      <div class="fb-note"><span class="fine">Now playing</span><span class="fb-now" id="fb-now">tap a note</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="reels" style="padding-top:24px">
-  <div class="wrap">
-    <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:32px">
-      <div class="sec-head" style="margin:0">
-        <div class="kicker">The reels</div>
-        <h2>Big ideas, made small.<br>One reel at a time.</h2>
+    <div class="gap-grid">
+      <div class="ytc-stack">
+        <article class="ytc"><span class="av" style="--h:330">C</span><div><p class="ytc-h"><b>@Crucio_Jane-Swiftie</b><span>on The Entire Guitar Explained</span></p><p>I've watched so many videos, but I still don't understand power chords. Like, how do you know where F, Bb, A are???</p></div></article>
+        <article class="ytc"><span class="av" style="--h:200">D</span><div><p class="ytc-h"><b>@diesesphil</b><span>on The Entire Music Theory You Need</span></p><p>1:25 I've been watching this part 5 times and still don't get it. If you start at C it's C major, but if you start at A, it's not A major but A minor? Why??</p></div></article>
+        <article class="ytc"><span class="av" style="--h:40">J</span><div><p class="ytc-h"><b>@jamyAIJ</b><span>on The Entire Music Theory You Need</span></p><p>I've got no music theory knowledge or background and honesty I didn't really get a single thing, but thank you</p></div></article>
       </div>
-      <a class="btn btn-ghost" href="https://www.instagram.com/noodlecaffe/" target="_blank" rel="noopener">All reels on Instagram</a>
-    </div>
-    <div class="grid">
-      <a class="reel" href="https://www.instagram.com/noodlecaffe/" target="_blank" rel="noopener"><div class="pic"><img src="/assets/diagram_12notes.jpg" alt="" loading="lazy"><span class="views">108K views</span></div><h3>The guitar only has 12 notes</h3></a>
-      <a class="reel" href="https://www.instagram.com/noodlecaffe/" target="_blank" rel="noopener"><div class="pic"><img src="/assets/diagram_3things.jpg" alt="" loading="lazy"><span class="views">23.8K views</span></div><h3>Guitar theory is only 3 things</h3></a>
-      <a class="reel" href="https://www.instagram.com/noodlecaffe/" target="_blank" rel="noopener"><div class="pic"><img src="/assets/diagram_onestring.jpg" alt="" loading="lazy"><span class="views">14.9K views</span></div><h3>The one string relationship</h3></a>
-    </div>
-  </div>
-</section>
-
-<section class="dark" id="inside">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">Inside Noodlecafé Sessions</div>
-      <h2>Everything behind the reels.</h2>
-      <p class="lead">The full lesson for every reel, plus the courses, tools and people to actually finish your songs.</p>
-    </div>
-    <div class="grid">
-      <div class="dcard"><span class="mono">82 LESSONS</span><h3>Music Theory 1–3</h3><span>Your ears, scales, chords in a key, 7ths and extended chords.</span></div>
-      <div class="dcard"><span class="mono">72 LESSONS</span><h3>Write Better Songs</h3><span>Ideas, progressions, melody and hooks, structure, lyrics.</span></div>
-      <div class="dcard"><span class="mono">43 LESSONS</span><h3>Master Your DAW</h3><span>Record, edit and mix your own songs in Reaper.</span></div>
-      <div class="dcard"><span class="mono">11 GUIDES</span><h3>Guitar guides</h3><span>Fretboard maps for 7 tunings, Fretboard Fluency, the theory cheatsheet.</span></div>
-    </div>
-    <div class="tags">
-      <span>NoodleHub · theory tools in your browser</span><span>NoodleSplit · split any song into stems</span><span>Flashcards</span><span>The Café · questions and feedback</span>
-    </div>
-    <div class="video" style="margin-bottom:28px"><video src="/assets/tour.mp4" poster="/assets/tour_poster.jpg" controls preload="none" playsinline></video></div>
-    <div class="row"><a class="btn btn-pink btn-big" data-join data-medium="home_inside" href="https://whop.com/noodlehub/join-nc/">Start 14 days free</a><span class="fine">then $4.99 first month, $9.99 after · cancel anytime</span></div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about">
-    <div class="bowl"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div><img src="/assets/logo.png" alt="Noodle, the Noodlecafé bowl" width="120" height="120"></div>
-    <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px">
-      <div class="kicker">About</div>
-      <p class="big">Hey, it's Noodle. Noodlecafé started with one idea: every big thing in music is smaller than it looks.</p>
-      <p style="color:#4A4A4A">Each reel takes one of those big things, like the whole fretboard or all of music theory, and shrinks it into something you can use tonight. Got a topic that still feels huge? Tell me in the comments. It might be the next reel.</p>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap" style="max-width:860px">
-    <h2 style="margin-bottom:24px">Questions</h2>
-    <details><summary>I'm a total beginner. Is this for me?</summary><p>Yes. Theory 1 starts from "what is a note" and builds one small step at a time. No reading music needed.</p></details>
-    <details><summary>I play piano, not guitar.</summary><p>Everything works on piano and in any DAW too. The guitar guides are a bonus.</p></details>
-    <details><summary>How does the free week work?</summary><p>Full access to everything for 14 days. Then $4.99 for your first month and $9.99/month after. Cancel anytime in Whop with one click.</p></details>
-    <details><summary>Is there a guarantee?</summary><p>Our 7-Day Slurp Guarantee: not your bowl of noodles? Email us within a week for a full refund.</p></details>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="join">
-      <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:12px">
-        <div class="kicker">14 days free</div>
-        <h2>Your first lesson is 10 minutes away.</h2>
-        <p>Then $4.99 for your first month, $9.99/month after. Cancel anytime.</p>
+      <div class="answer">
+        <p class="aside">*totally fair.</p>
+        <p class="answer-big">A five-minute video can show you the whole map. It can't walk it with you.</p>
+        <p>Inside, every one of those steps gets its own short lesson. Power chords get a lesson. Why A minor isn't A major gets a lesson. And when something still doesn't click, you ask in the Café and a real person answers. Usually me.</p>
+        <a class="link" href="#path">See the whole path <span aria-hidden="true">→</span></a>
       </div>
-      <a class="btn btn-ink btn-big" data-join data-medium="home_end" href="https://whop.com/noodlehub/join-nc/">Start 14 days free</a>
     </div>
   </div>
 </section>
+
+<!-- ============ the path ============ -->
+<section class="sec path" id="path">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">The path</p>
+      <h2 class="h2">Three steps. <em>In order.</em></h2>
+      <p class="sub">This is the real sidebar inside. You never have to wonder what's next. Open the next step and press play.</p>
+    </div>
+
+    <div class="path-grid">
+      <div class="song" aria-hidden="true">
+        <svg viewBox="0 0 200 440" class="gtr">
+          <defs><clipPath id="fillClip"><rect id="fillRect" x="0" y="440" width="200" height="440"/></clipPath></defs>
+          <g clip-path="url(#fillClip)" class="gtr-fill">
+            <path d="M110 200 C 140 200, 162 218, 162 250 C 162 278, 142 290, 146 305 C 150 318, 182 330, 182 364 C 182 402, 146 424, 100 424 C 54 424, 18 402, 18 364 C 18 330, 50 318, 54 305 C 58 290, 38 278, 38 250 C 38 218, 60 200, 90 200 Z"/>
+            <path d="M90 200 L 90 74 L 110 74 L 110 200 Z"/>
+            <path d="M84 74 L 82 24 Q 100 12 118 24 L 116 74 Z"/>
+          </g>
+          <g class="gtr-dots">
+            <path d="M110 200 C 140 200, 162 218, 162 250 C 162 278, 142 290, 146 305 C 150 318, 182 330, 182 364 C 182 402, 146 424, 100 424 C 54 424, 18 402, 18 364 C 18 330, 50 318, 54 305 C 58 290, 38 278, 38 250 C 38 218, 60 200, 90 200"/>
+            <path d="M90 200 L 90 74 M110 74 L 110 200"/>
+            <path d="M84 74 L 82 24 Q 100 12 118 24 L 116 74 Z"/>
+            <circle cx="100" cy="300" r="20"/>
+          </g>
+        </svg>
+        <p class="song-l"><span class="aside">*your first song</span><b id="songPct">33% there</b></p>
+      </div>
+
+      <div class="order">
+        <p class="order-k">Learn it in this order</p>
+        <div class="rows" role="tablist" aria-label="The steps">
+          <button class="row" role="tab" aria-selected="true" aria-controls="panel" data-step="0"><i>1</i><span>Understand</span><em>theory 1–3 · guitar guides</em></button>
+          <button class="row" role="tab" aria-selected="false" aria-controls="panel" data-step="1" tabindex="-1"><i>2</i><span>Create</span><em>write better songs</em></button>
+          <button class="row" role="tab" aria-selected="false" aria-controls="panel" data-step="2" tabindex="-1"><i>3</i><span>Produce</span><em>master your DAW</em></button>
+          <button class="row" role="tab" aria-selected="false" aria-controls="panel" data-step="3" tabindex="-1"><i>+</i><span>Tools</span><em>NoodleHub · NoodleSplit</em></button>
+          <button class="row" role="tab" aria-selected="false" aria-controls="panel" data-step="4" tabindex="-1"><i>+</i><span>The Café</span><em>people to ask</em></button>
+        </div>
+        <p class="next aside" id="nextHint"><svg class="arr"><use href="#arr-left"/></svg><span>*next step</span></p>
+      </div>
+    </div>
+
+    <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ try it ============ -->
+<section class="sec tryit" id="play">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">NoodleHub · 3 of 12 tools</p>
+      <h2 class="h2">Don't take my word for it. <em>Play with it.</em></h2>
+      <p class="sub">These actually work, right here. Turn your sound on. Inside, NoodleHub has nine more, all in your browser, no installs.</p>
+    </div>
+
+    <!-- 1. chord finder -->
+    <div class="tool" id="finder">
+      <div class="tool-top">
+        <div>
+          <p class="tool-k">Chord finder</p>
+          <h3 class="h3">Press some keys. I'll name the chord.</h3>
+        </div>
+        <div class="presets" aria-label="Try a chord">
+          <span class="presets-l aside">*or try</span>
+          <button type="button" data-notes="48,52,55">C major</button>
+          <button type="button" data-notes="57,60,64">A minor</button>
+          <button type="button" data-notes="55,59,62,65">G7</button>
+          <button type="button" data-notes="53,57,60,64">Fmaj7</button>
+        </div>
+      </div>
+      <div class="readout">
+        <p class="chord-name" id="chordName"><span class="ph">tap three keys</span></p>
+        <p class="chord-notes" id="chordNotes" aria-live="polite"></p>
+      </div>
+      <div class="piano-scroll"><div class="piano" id="piano" aria-label="Piano, two octaves"></div></div>
+      <p class="tool-foot"><button type="button" class="link-btn" id="clearKeys">clear the keys</button></p>
+    </div>
+
+    <div class="tool-pair">
+      <!-- 2. fretboard -->
+      <div class="tool" id="frets">
+        <p class="tool-k">Fretboard visualizer</p>
+        <h3 class="h3">The guitar only has 12 notes.</h3>
+        <p class="tool-p">Tap any note. Every place it lives on the neck lights up.</p>
+        <div class="fb-scroll"><div class="fb" id="fb" aria-label="Guitar fretboard, frets 0 to 12"></div></div>
+        <p class="fb-now" id="fbNow"><span class="aside">*tap a note</span></p>
+      </div>
+
+      <!-- 3. chords in a key -->
+      <div class="tool" id="keys">
+        <p class="tool-k">Chords in a key</p>
+        <h3 class="h3">Every key has 7 chords. Pick one.</h3>
+        <div class="keypick" role="tablist" aria-label="Pick a key">
+          <button type="button" role="tab" aria-selected="true" data-key="0">C</button>
+          <button type="button" role="tab" aria-selected="false" data-key="7">G</button>
+          <button type="button" role="tab" aria-selected="false" data-key="2">D</button>
+          <button type="button" role="tab" aria-selected="false" data-key="9">A</button>
+          <button type="button" role="tab" aria-selected="false" data-key="4">E</button>
+          <button type="button" role="tab" aria-selected="false" data-key="5">F</button>
+        </div>
+        <div class="degrees" id="degrees"></div>
+        <button type="button" class="btn btn-ghost btn-block" id="playProg"><span class="play" aria-hidden="true"></span>Play I · V · vi · IV</button>
+        <p class="tool-foot aside" id="progNote">*the four chords behind a scary number of hits</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ free lesson ============ -->
+<section class="sec lesson" id="lesson">
+  <div class="wrap lesson-grid">
+    <div class="lesson-copy">
+      <p class="kicker">Free lesson</p>
+      <h2 class="h2">Try a whole lesson. <em>Free.</em></h2>
+      <p class="sub">A real lesson from Theory 3, exactly how it is inside. Four minutes, and chords will never sound random again.</p>
+      <ul class="ticks">
+        <li>Short, one idea per lesson</li>
+        <li>Real songs, real screens</li>
+        <li>Ends with exactly what to practice</li>
+        <li>Then the next lesson is already waiting</li>
+      </ul>
+    </div>
+    <div class="lesson-vid">
+      <p class="aside lesson-hint"><span>*press play, it's free</span><svg class="arr"><use href="#arr-down"/></svg></p>
+      <button type="button" class="poster" id="lessonPlay" aria-label="Play the free lesson: Chords have jobs, 3 minutes 48"><img src="/lesson/why-chords-pull/thumb_v2.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pbtn" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ comments ============ -->
+<section class="sec proof" id="proof">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">From the comments</p>
+      <h2 class="h2">6,100 subscribers. <em>Their words, not mine.</em></h2>
+      <p class="sub">Copied straight from under the videos, typos and all. Go check.</p>
+    </div>
+    <div class="wall">
+      <article class="ytc"><span class="av" style="--h:150">H</span><div><p class="ytc-h"><b>@HecmarJayam</b><span>on The Entire Guitar Explained</span></p><p>I'm not a beginner but if someone watching is actually starting out their guitar journey - This is solid advice. Follow everything to the letter, don't skip and be patient. This is a solid roadmap.</p><p class="likes"><svg aria-hidden="true"><use href="#thumb"/></svg>194</p></div></article>
+      <article class="ytc"><span class="av" style="--h:20">H</span><div><p class="ytc-h"><b>@harrylyme3969</b><span>on The Entire Guitar Explained</span></p><p>I've been playing since February 9th 1964 (Beatles/Ed Sullivan) This is the best micro guitar lesson I've run across. Good job.</p><p class="likes"><svg aria-hidden="true"><use href="#thumb"/></svg>40</p></div></article>
+      <article class="ytc"><span class="av" style="--h:260">W</span><div><p class="ytc-h"><b>@WB3music</b><span>on The Entire Music Theory You Need</span></p><p>I just watched a few of your videos, and my only problem with this channel is it needs more video's! Great content! Keep up the great work! New sub</p></div></article>
+      <article class="ytc"><span class="av" style="--h:100">S</span><div><p class="ytc-h"><b>@Shriderr</b><span>on The Entire Guitar Explained</span></p><p>I began learning guitar some 18 years ago. And I could say this is the best "summarized" Introduction to playing the guitar I've ever seen.</p></div></article>
+      <article class="ytc"><span class="av" style="--h:300">Q</span><div><p class="ytc-h"><b>@Q.Wade10</b><span>on The Entire Music Theory You Need</span></p><p>I've been making music for a while now but it's always good for refreshers and I love this simplified format and very logical explanations!</p><p class="likes"><svg aria-hidden="true"><use href="#thumb"/></svg>5</p></div></article>
+      <article class="ytc"><span class="av" style="--h:190">S</span><div><p class="ytc-h"><b>@scottellefson1155</b><span>on The Entire Guitar Explained</span></p><p>This is all true. These are some of the most important the things I've learned over the past 45 years of playing guitar. Good luck.</p></div></article>
+      <article class="ytc"><span class="av" style="--h:60">A</span><div><p class="ytc-h"><b>@Amith29</b><span>on The Entire Guitar Explained</span></p><p>Perfect video to start playing guitar, straight to the point and also under 5 minutes.</p></div></article>
+      <article class="ytc"><span class="av" style="--h:340">K</span><div><p class="ytc-h"><b>@_koschwarz</b><span>on The Entire Guitar Explained</span></p><p>I feel like Neo when he learned kung fu: "I know guitar."</p></div></article>
+      <article class="ytc ytc-grump"><span class="av" style="--h:0">N</span><div><p class="ytc-h"><b>@nathanielschwartz425</b><span>on The Entire Music Theory You Need</span></p><p>The title says "The Entire Music Theory You Need In 320 Seconds" but the video is 322 seconds long.</p><p class="reply aside">*okay, that one's fair.</p></div></article>
+    </div>
+
+    <div class="asked">
+      <div class="asked-bubbles" aria-hidden="true">
+        <span>do one for piano 🙏</span><span>NOW PIANO</span><span>Please do piano next</span><span>Do one for piano please.</span><span>Neyt one piano please</span>
+      </div>
+      <div class="asked-copy">
+        <p class="asked-big">You kept asking for piano. <em>So I made it.</em></p>
+        <p>That's how this works. Inside, you don't have to comment and hope. You ask in the Café, and the answer is often a new lesson.</p>
+        <a class="link" href="https://www.youtube.com/watch?v=_XfoSd1dl40" target="_blank" rel="noopener">Watch The Entire Piano Explained <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ early ============ -->
+<section class="sec early">
+  <div class="wrap early-grid">
+    <div class="early-copy">
+      <p class="kicker">Being early</p>
+      <h2 class="h2">Yes, the café is new. <em>That's the good part.</em></h2>
+      <p class="sub">Sessions opened this fall, so it's still a small room. Which means when you post a recording, I actually listen to it, and I reply myself with what to work on next. Me, not a bot, not a team.</p>
+      <p class="sub">Any level counts. Wrong notes, a voice memo in your car, half a chorus. Post it.</p>
+    </div>
+    <div class="convo" aria-label="How feedback works, an example">
+      <p class="convo-k">how it works · an example</p>
+      <div class="msg msg-you">
+        <b>you</b>
+        <p>my first 4-chord loop 🎸 be honest</p>
+        <div class="memo"><span class="memo-play" aria-hidden="true"></span><span class="wave" aria-hidden="true"></span><small>0:42</small></div>
+      </div>
+      <div class="msg msg-me">
+        <b><img src="/assets/logo.png" alt="" width="20" height="20"> Noodle</b>
+        <p>the strum is already steady, nice. next: hold the Am for two bars instead of one and hum something over it. that's your chorus.</p>
+      </div>
+      <figure class="meme meme-sm"><img src="/assets/home/m-belting.webp" alt="Freddie Mercury on stage, fist in the air" loading="lazy" width="560" height="481"><figcaption class="aside">*you, three weeks later</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ pricing ============ -->
+<section class="sec pricing" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Pricing</p>
+      <h2 class="h2">One price. <em>Everything inside.</em></h2>
+      <p class="sub">No tiers, no upsells, no "premium" version. You get all of it.</p>
+    </div>
+    <div class="price-grid">
+      <article class="plan">
+        <span class="flag">From YouTube</span>
+        <p class="plan-free">14 days <em class="sq">free</em></p>
+        <p class="plan-then">then <b>$4.99</b> your first month,<br>and <b>$9.99/month</b> after that</p>
+        <a class="btn btn-lg btn-block" data-join data-medium="pricing" href="https://whop.com/noodlehub/join-nc/">Start my 14 free days 🍜</a>
+        <p class="plan-fine">You add a card, but nothing is charged for 14 days. Cancel anytime from your Whop account.</p>
+        <ul class="incl">
+          <li><img src="/assets/icons/theory-1-fundamentals.png" alt="" width="28" height="28">Theory 1, 2 and 3 <small>67 lessons</small></li>
+          <li><img src="/assets/icons/write-better-songs.png" alt="" width="28" height="28">Write Better Songs <small>54 lessons</small></li>
+          <li><img src="/assets/icons/master-your-daw.png" alt="" width="28" height="28">Master Your DAW <small>32 lessons</small></li>
+          <li><img src="/assets/icons/guitar-guides.png" alt="" width="28" height="28">11 guitar guides + 44 cheat sheets</li>
+          <li><img src="/assets/icons/noodlehub.png" alt="" width="28" height="28">NoodleHub, NoodleSplit, Flashcards</li>
+          <li><img src="/assets/icons/the-cafe.png" alt="" width="28" height="28">The Café, with me in it</li>
+          <li><img src="/assets/icons/welcome.png" alt="" width="28" height="28">Every new lesson, free</li>
+        </ul>
+      </article>
+      <div class="compare">
+        <p class="compare-k aside">*for scale</p>
+        <ul class="bars">
+          <li><span>One private music lesson</span><b>$40+</b><i style="--w:100%"></i></li>
+          <li><span>A Nicolas Cage face sequin pillowcase</span><b>$24.29</b><i style="--w:61%"></i></li>
+          <li class="us"><span>A whole month of Sessions</span><b>$9.99</b><i style="--w:25%"></i></li>
+        </ul>
+        <figure class="meme"><img src="/assets/home/m-surprised.webp" alt="A woman looking surprised" loading="lazy" width="560" height="560"><figcaption class="aside">*you, seeing the price</figcaption></figure>
+        <p class="refund"><b>Charged and it's not for you?</b> Email me within 7 days and I'll refund you. No forms, no guilt trip.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ letter ============ -->
+<section class="sec letter">
+  <div class="wrap letter-grid">
+    <figure class="meme meme-tilt"><img src="/assets/home/m-nottoday.webp" alt="Will Ferrell lying exhausted on a couch" loading="lazy" width="498" height="498"><figcaption class="aside">*me after recording 153 lessons</figcaption></figure>
+    <div class="letter-copy">
+      <p class="kicker">Ok, real talk</p>
+      <p class="letter-big">Follow the path, ten minutes a day, and you'll write, record and mix <em class="sq">a song of your own.</em></p>
+      <p class="letter-small">That's literally the final project. And when it's done, post it in the Café. I want to hear it.</p>
+      <p class="sign"><img src="/assets/logo.png" alt="" width="34" height="34"> Noodle</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ faq ============ -->
+<section class="sec faq" id="faq">
+  <div class="wrap narrow">
+    <div class="head">
+      <p class="kicker">Questions</p>
+      <h2 class="h2">Stuff people <em>ask me.</em></h2>
+    </div>
+    <div class="qa">
+      <details><summary>I'm a total beginner. Is this for me?</summary><p>Honestly, it's best for you. Theory 1 starts from "what even is a note" and builds one small step at a time. No reading music needed.</p></details>
+      <details><summary>Do I need an instrument?</summary><p>No. Follow along on whatever you have, or just your computer. The ideas work the same on every instrument, and the piano in NoodleHub works when you don't have one.</p></details>
+      <details><summary>I play piano, not guitar.</summary><p>Everything works on piano and in any DAW too. The guitar guides are a bonus for the guitar people.</p></details>
+      <details><summary>Isn't all of this free on YouTube?</summary><p>Some of it, yeah. I put it there. The YouTube videos are the map in five minutes. Inside is the walk: 153 lessons in order, the cheat sheets, the tools, and people to ask when you're stuck.</p></details>
+      <details><summary>What do I need to record my songs?</summary><p>A computer. Master Your DAW uses Reaper, which you can try free for 60 days. A mic or an audio interface helps later, but you can start with nothing.</p></details>
+      <details><summary>How do the 14 free days work?</summary><p>You get everything for 14 days. You add a card, but nothing is charged until day 15. Cancel before then and you pay $0. Otherwise it's $4.99 for your first month and $9.99/month after.</p></details>
+      <details><summary>How do I get in after joining?</summary><p>Everything unlocks on Whop right away, on the website or the Whop app. Open "Welcome" in the sidebar and start there.</p></details>
+      <details><summary>What if I don't like it?</summary><p>Cancel anytime from your Whop account, one click. Got charged and changed your mind? Email me within 7 days and I'll refund you.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ final ============ -->
+<section class="final" id="final">
+  <div class="wrap final-in">
+    <div class="goal" aria-hidden="true">
+      <p class="goal-k">Next goal</p>
+      <p class="goal-t"><b>Your first song</b><em id="goalPct">0%</em></p>
+      <span class="goal-bar"><i id="goalBar"></i></span>
+    </div>
+    <h2 class="h2">The next lesson is <em>already waiting.</em></h2>
+    <a class="btn btn-xl" data-join data-medium="final" href="https://whop.com/noodlehub/join-nc/">Start 14 days free <span aria-hidden="true">→</span></a>
+    <p class="terms">then $4.99 your first month · cancel anytime</p>
+    <p class="aside keep">*keep noodling</p>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <nav aria-label="Footer"><a href="/free/">Cheat sheets</a><a href="#play">Play</a><a href="#inside">Lessons</a><a href="https://www.youtube.com/@NoodlesCafe" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/noodlecaffe/" target="_blank" rel="noopener">Instagram</a></nav>
-    <div class="mono" style="font-size:12px">© 2026 Noodlecafé Sessions</div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><img src="/assets/logo.png" alt="" width="30" height="30"><span>Noodle<em>café</em></span></a>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://www.youtube.com/@NoodlesCafe" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://whop.com/noodlehub/" target="_blank" rel="noopener">Whop</a>
+      <a href="mailto:noodle@noodlecafemusic.com">noodle@noodlecafemusic.com</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <p class="foot-copy">© 2026 Noodlecafé Sessions. The piano and guitar on this page are played live in your browser.</p>
   </div>
 </footer>
-<script src="/assets/site.js?v=f808ea3d"></script>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <span><b>14 days free</b> · then $4.99<i class="dk-x"> your first month</i></span>
+  <a class="btn btn-sm" data-join data-medium="dock" href="https://whop.com/noodlehub/join-nc/" tabindex="-1">Start free</a>
+</div>
+
+<script src="/assets/home.js?v=1" defer></script>
 </body>
 </html>
