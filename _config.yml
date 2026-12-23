@@ -1,0 +1,2 @@
+# GitHub Pages skips folders that start with a dot. Whop needs this one for Apple Pay and Google Pay on the checkout.
+include: [".well-known"]
