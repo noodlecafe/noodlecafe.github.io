@@ -73,7 +73,11 @@ html.nj-lock,html.nj-lock body{overflow:hidden}
 .nj-done{padding:66px 34px 58px;text-align:center;max-width:600px;margin:0 auto}
 .nj-done-ico{border-radius:20px;image-rendering:pixelated}
 .nj-done .nj-h{font-size:38px}
-.nj-sub{margin:16px auto 28px;font-size:17px;color:var(--body);max-width:460px;text-wrap:pretty}
+.nj-step{margin:24px auto 26px;padding:20px 24px 19px;max-width:480px;border-radius:18px;background:var(--mustard-s);text-wrap:balance}
+.nj-step-k{font-style:italic;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-d)}
+.nj-step-t{margin-top:7px;font-size:20px;line-height:1.35;color:var(--ink)}
+.nj-step-t b{font-weight:800}
+.nj-step-s{margin-top:8px;font-size:15px;line-height:1.5;color:var(--body)}
 .nj-done-fine{margin-top:14px;font-size:14px;color:#6a6a73}
 .nj-is-done .nj-panel{width:min(680px,calc(100vw - 40px))}
 

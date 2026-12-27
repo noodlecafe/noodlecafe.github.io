@@ -145,9 +145,11 @@
         '<div class="nj-done" hidden>' +
           '<img class="nj-done-ico" src="/assets/logo.png" alt="" width="76" height="76">' +
           '<h2 class="nj-h" tabindex="-1">You\'re in. <em>Welcome to the café.</em></h2>' +
-          '<p class="nj-sub">Everything is unlocked on your Whop account, under the email you just used. Open "Welcome" in the sidebar and start there.</p>' +
+          '<div class="nj-step"><p class="nj-step-k">One last step</p>' +
+            '<p class="nj-step-t">Sign in to Whop with <b>the same email you just used here</b>.</p>' +
+            '<p class="nj-step-s">Already signed in with a different one? Log out first, or your lessons won\'t show up.</p></div>' +
           '<a class="btn btn-lg" href="https://whop.com/noodlehub/" rel="noopener" data-pt="co_open_cafe">Open the café <span aria-hidden="true">→</span></a>' +
-          '<p class="nj-done-fine">It\'s in the Whop app too.</p>' +
+          '<p class="nj-done-fine">Then open "Welcome" in the sidebar and start there. It\'s in the Whop app too.</p>' +
         '</div>' +
       '</div>';
     document.body.appendChild(root);
@@ -159,7 +161,7 @@
 
     root.addEventListener('click', function (e) { if (e.target.closest('[data-nj-close]')) { e.preventDefault(); close(); } });
     document.addEventListener('keydown', function (e) {
-      if (root.hidden) return;
+      if (root.hidden || bankOpen()) return;          // Escape during the bank's check must not close the form: it would cancel the payment
       if (e.key === 'Escape') { close(); return; }
       if (e.key !== 'Tab') return;
       var f = [].slice.call(panel.querySelectorAll('button, a[href], iframe')).filter(function (x) { return x.offsetParent !== null; });
@@ -167,6 +169,11 @@
       if (e.shiftKey && (document.activeElement === f[0] || document.activeElement === panel)) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
+  }
+
+  /* Whop keeps its bank check (3-D Secure) window in the page all the time, switched off until a bank asks for it */
+  function bankOpen() {
+    return [].some.call(document.querySelectorAll('dialog[data-element-challenge]'), function (d) { return d.open && getComputedStyle(d).pointerEvents !== 'none'; });
   }
 
   function show() {
