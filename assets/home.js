@@ -95,7 +95,7 @@
           if (e.isIntersecting) { if (!userPaused && tv.paused) { var p = tv.play(); if (p && p.catch) p.catch(function () {}); } }
           else if (!tv.paused) tv.pause();
         });
-      }, { threshold: 0.15 }).observe(tv);
+      }, { threshold: 0.5 }).observe(tv);
     }
 
     /* play bar: play/pause, a seek bar with chapter ticks, and "skip to" chapters (picking one turns the sound on) */
