@@ -3,23 +3,26 @@
 .nj[hidden],.nj [hidden]{display:none}
 html.nj-lock,html.nj-lock body{overflow:hidden}
 .nj-scrim{position:absolute;inset:0;background:rgba(17,17,17,.46);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .2s}
-.nj-panel{position:relative;width:min(1040px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:26px;
-  box-shadow:0 60px 140px -40px rgba(17,17,17,.55);opacity:0;translate:0 20px;transition:opacity .16s,translate .3s cubic-bezier(.2,.9,.25,1);outline:0;scrollbar-width:thin;scrollbar-color:#d6d6dc transparent}
+.nj-panel{position:relative;width:100%;height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--pink-s2);
+  opacity:0;translate:0 14px;transition:opacity .16s,translate .3s cubic-bezier(.2,.9,.25,1);outline:0;scrollbar-width:thin;scrollbar-color:#d6d6dc transparent}
 .nj-in .nj-scrim{opacity:1}
 .nj-in .nj-panel{opacity:1;translate:0 0}
-.nj-x{position:sticky;top:14px;float:right;margin:14px 14px -52px 0;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s}
-.nj-x:hover{transform:rotate(90deg)}
-.nj-x svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+/* a page of its own (30 Dec 2026), like CyberFlow's payment page: the logo and Back lead back to where they were */
+.nj-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 max(24px,calc(50% - 540px));background:#fff;border-bottom:1px solid var(--line)}
+.nj-home{display:flex;align-items:center}
+.nj-home img{display:block;height:52px;width:auto}
+.nj-x{min-height:44px;padding:0 6px;border:0;background:none;color:var(--body);font:600 15px/1 var(--sans);cursor:pointer}
+.nj-x:hover{color:var(--pink)}
 
-.nj-grid{display:grid;grid-template-columns:minmax(0,408px) minmax(0,1fr)}
-.nj-side{padding:36px 34px 34px;background:var(--pink-s2);border-right:1px solid var(--line)}
-.nj-main{padding:20px 34px 32px;min-width:0}
-.nj-safe{display:flex;align-items:center;gap:9px;min-height:30px;margin:0 52px 12px 2px;font-size:14.5px;font-weight:600;color:var(--body)}
+.nj-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:64px;align-items:start;max-width:1128px;margin:0 auto;padding:44px 24px 72px}
+.nj-side{padding:8px 0 0}
+.nj-main{padding:22px 26px 28px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px -45px rgba(17,17,17,.35)}
+.nj-safe{display:flex;align-items:center;gap:9px;min-height:30px;margin:0 2px 12px;font-size:14.5px;font-weight:600;color:var(--body)}
 .nj-safe svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--pink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 
 .nj-kick{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:var(--body)}
 .nj-kick img{width:30px;height:30px;border-radius:9px;image-rendering:pixelated}
-.nj-h{font-style:italic;font-weight:850;font-size:31px;line-height:1.06;letter-spacing:-.028em;margin-top:18px;text-wrap:balance;outline:0}
+.nj-h{font-style:italic;font-weight:850;font-size:44px;line-height:1.06;letter-spacing:-.028em;margin-top:18px;text-wrap:balance;outline:0}
 .nj-h em{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.2em;line-height:1;letter-spacing:-.012em;color:var(--pink);margin-top:.06em}
 
 /* what happens when: the honest version of a trial */
@@ -47,9 +50,15 @@ html.nj-lock,html.nj-lock body{overflow:hidden}
 .nj-says figcaption i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px;color:#fff;background:hsl(var(--h) 45% 46%)}
 .nj-says figcaption b{color:var(--ink2);font-weight:700}
 
-.nj-note{margin:0 52px 14px 0;padding:12px 15px;border-radius:13px;background:var(--mustard-s);font-size:15px;font-weight:600}
+.nj-note{margin:0 0 14px;padding:12px 15px;border-radius:13px;background:var(--mustard-s);font-size:15px;font-weight:600}
+.nj-mail{position:absolute;left:0;right:0;top:148px;z-index:0;padding:12px 92px 12px 16px;border-radius:15px;background:var(--mustard-s);font-size:15px;line-height:1.4;color:var(--ink2)}
+.nj-mail b{display:block;font-style:italic;font-weight:800;font-size:17px;color:var(--ink)}
+.nj-arr{position:absolute;right:20px;bottom:-37px;width:64px;height:68px;fill:none;stroke:var(--pink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.nj-mail{opacity:0;transition:opacity .25s}
+.nj-mail.on{opacity:1}
+.nj-loading .nj-mail{visibility:hidden}
 .nj-co{position:relative;min-height:540px}
-.nj-slot{min-height:500px}
+.nj-slot{position:relative;z-index:1;min-height:500px}
 .nj-loading .nj-slot{position:absolute;inset:0;opacity:0}
 .nj-slot iframe{color-scheme:normal}
 .nj-skel{display:grid;gap:14px;padding:12px 0}
@@ -70,36 +79,39 @@ html.nj-lock,html.nj-lock body{overflow:hidden}
 .nj-failed .nj-alt{display:none}
 .nj-fail p{margin-bottom:14px;font-size:15.5px}
 
-.nj-done{padding:66px 34px 58px;text-align:center;max-width:600px;margin:0 auto}
+.nj-done{min-height:calc(100dvh - 64px);padding:44px 34px 72px;text-align:center;max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .nj-done-ico{border-radius:20px;image-rendering:pixelated}
-.nj-done .nj-h{font-size:38px}
+.nj-done .nj-h{font-size:46px}
 .nj-step{margin:24px auto 26px;padding:20px 24px 19px;max-width:480px;border-radius:18px;background:var(--mustard-s);text-wrap:balance}
 .nj-step-k{font-style:italic;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-d)}
 .nj-step-t{margin-top:7px;font-size:20px;line-height:1.35;color:var(--ink)}
 .nj-step-t b{font-weight:800}
 .nj-step-s{margin-top:8px;font-size:15px;line-height:1.5;color:var(--body)}
 .nj-done-fine{margin-top:14px;font-size:14px;color:#6a6a73}
-.nj-is-done .nj-panel{width:min(680px,calc(100vw - 40px))}
+.nj-done-lost{max-width:440px;margin:18px auto 0;padding-top:16px;border-top:1px solid var(--line);line-height:1.5;text-wrap:balance}
+.nj-done-lost b{color:var(--ink2)}
+.nj-is-done .nj-panel{background:#fff}
 
 @media (max-width:860px){
-  .nj{align-items:stretch}
-  .nj-panel{width:100%;max-height:none;height:100dvh;border-radius:0}
-  .nj-is-done .nj-panel{width:100%}
-  .nj-x{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:12px;float:none;margin:0;box-shadow:0 6px 18px -8px rgba(17,17,17,.4)}
-  .nj-grid{display:flex;flex-direction:column}
+  .nj-bar{height:56px;padding:0 18px}
+  .nj-home img{height:44px}
+  .nj-grid{display:flex;flex-direction:column;gap:0;align-items:stretch;max-width:560px;padding:0 0 20px}
   .nj-side{display:contents}
-  .nj-kick{order:1;margin:18px 66px 0 20px}
-  .nj-h{order:2;margin:14px 20px 0;font-size:27px}
-  .nj-days{order:3;margin:18px 20px 0;padding:16px;border-radius:16px;background:var(--pink-s2)}
+  .nj-kick{display:none}
+  .nj-h{order:2;margin:22px 20px 0;font-size:30px}
+  .nj-days{order:3;margin:18px 20px 0;padding:16px;border-radius:16px;background:#fff}
   .nj-days li{padding-bottom:11px}
-  .nj-main{order:4;padding:14px 16px 0}
+  .nj-main{order:4;margin:18px 0 0;padding:16px 16px 22px;border-width:1px 0;border-radius:0;box-shadow:none}
   .nj-safe{margin:0 4px 8px}
   .nj-incl{order:5;margin:26px 20px 0;border-top-color:var(--line)}
   .nj-says{order:6;margin:26px 20px 44px;border-top-color:var(--line)}
   .nj-co{min-height:500px}
-  .nj-note{margin-right:0}
-  .nj-done{padding:92px 22px 40px}
-  .nj-done .nj-h{margin-left:0;margin-right:0;font-size:33px}
+  .nj-done{min-height:calc(100dvh - 56px);padding:28px 22px 40px}
+  .nj-done .nj-h{order:0;margin-left:0;margin-right:0;font-size:35px}
+}
+@media (max-width:380px){   /* Whop's price line can take two lines here, so the note sits lower (the gap in join.js is bigger too) */
+  .nj-mail{top:180px;padding-right:66px;font-size:14.5px}
+  .nj-arr{right:12px;width:50px;height:58px;bottom:-32px}
 }
 @media (prefers-reduced-motion:reduce){
   .nj-scrim,.nj-panel,.nj-x{transition:none}

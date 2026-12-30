@@ -17,6 +17,9 @@
   if (window.njJoin) return;
 
   var PLAN = 'plan_to1DKGThLQor6';        // 7 days free, then $10/month (hidden plan, same one /go?o=t7 opens)
+  // The same plan, plus "after paying, come back to noodlecafemusic.com/?nj=1&status=succeeded" (made in Whop 31 Dec 2026). With the bare plan
+  // Whop takes buyers straight to its own site, before they can read which email to sign in with.
+  var CONFIG = 'ch_luhPcfj7oFp39eA';
   var SDK = 'https://cdn.whop.com/elements/amber/elements.js';
   var COUNTER = 'https://go.noodlecafemusic.com';
   // Whop's form in our colours. The parts are Whop's documented class names (docs.whop.com/elements/latest/checkout/checkout, "Styling").
@@ -26,8 +29,9 @@
     theme: { appearance: 'light', accentColor: 'crimson', grayColor: 'gray' },
     variables: { '--radius': R },
     classes: {
-      'whop-Checkout': { background: '#ffffff', backgroundColor: '#ffffff', color: INK },
-      'whop-CheckoutLayout': { background: '#ffffff', backgroundColor: '#ffffff' },
+      'whop-Checkout': { background: 'transparent', backgroundColor: 'transparent', color: INK },
+      'whop-CheckoutLayout': { background: 'transparent', backgroundColor: 'transparent' },
+      'whop-CheckoutCollection': { background: 'transparent', backgroundColor: 'transparent', paddingTop: window.innerWidth <= 380 ? '142px' : '124px' },   // the gap for the note (.nj-mail)
       // the account's black is a background COLOUR that beats ours (and gradients are refused), so an inset shadow covers it
       'whop-CheckoutDetails': { boxShadow: 'inset 0 0 0 600px #FFF5F8', borderRadius: '18px', outline: '4px solid #FFF5F8', outlineOffset: '-3px' },
       'whop-CheckoutSeller': { color: INK },
@@ -44,6 +48,10 @@
       'whop-CheckoutPayButton': { background: '#E8336F', backgroundColor: '#E8336F', borderRadius: '14px', fontStyle: 'italic', fontWeight: '700' }
     }
   };
+  // The note about the email sits in a gap inside Whop's form, right above the email box. The form is see-through there and lies ON TOP of
+  // the note, so if Whop's own box above it grows (it warns people who already had a free trial), it covers our note and never the other way round.
+  var MAIL = '<div class="nj-mail"><p><b>Check this email twice.</b>You\'ll sign in with it. Already on Whop? Use that account\'s email.</p>' +
+    '<svg class="nj-arr" viewBox="0 0 80 70" aria-hidden="true"><path d="M8 8C40 4 64 22 62 56"/><path d="M50 46L62 60L72 44"/></svg></div>';
   var SLOW = 15000;                       // no form after this long: offer whop.com
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -113,7 +121,8 @@
     root.innerHTML =
       '<div class="nj-scrim" data-nj-close></div>' +
       '<div class="nj-panel" tabindex="-1">' +
-        '<button type="button" class="nj-x" data-nj-close data-pt="co_x" aria-label="Close checkout"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>' +
+        '<div class="nj-bar"><a class="nj-home" href="/" data-nj-close data-pt="co_x" aria-label="Back to noodlecafemusic.com"><img src="/assets/brand/logo.png" alt="Noodlecafé Sessions"></a>' +
+          '<button type="button" class="nj-x" data-nj-close data-pt="co_x"><span aria-hidden="true">←</span> Back</button></div>' +
         '<div class="nj-grid">' +
           '<aside class="nj-side">' +
             '<p class="nj-kick"><img src="/assets/logo.png" alt="" width="30" height="30">Noodlecafé Sessions</p>' +
@@ -147,9 +156,10 @@
           '<h2 class="nj-h" tabindex="-1">You\'re in. <em>Welcome to the café.</em></h2>' +
           '<div class="nj-step"><p class="nj-step-k">One last step</p>' +
             '<p class="nj-step-t">Sign in to Whop with <b>the same email you just used here</b>.</p>' +
-            '<p class="nj-step-s">Already signed in with a different one? Log out first, or your lessons won\'t show up.</p></div>' +
-          '<a class="btn btn-lg" href="https://whop.com/noodlehub/" rel="noopener" data-pt="co_open_cafe">Open the café <span aria-hidden="true">→</span></a>' +
+            '<p class="nj-step-s">Only use the Google or Apple button if it\'s that same email.</p></div>' +
+          '<a class="btn btn-lg" href="https://whop.com/login/?next=/noodlehub/" rel="noopener" data-pt="co_open_cafe">Open the café <span aria-hidden="true">→</span></a>' +
           '<p class="nj-done-fine">Then open "Welcome" in the sidebar and start there. It\'s in the Whop app too.</p>' +
+          '<p class="nj-done-fine nj-done-lost"><b>Lessons still locked?</b> You\'re in a different account. Log out and sign in with the email you used here. Don\'t enter your card again.</p>' +
         '</div>' +
       '</div>';
     document.body.appendChild(root);
@@ -183,7 +193,7 @@
     failBox.hidden = true;
     root.classList.remove('nj-failed');
     if (co) { try { co.destroy(); } catch (e) {} co = null; }
-    coBox.innerHTML = '<div class="nj-skel" aria-label="Loading the checkout"><i class="t"></i><i></i><i></i><i class="w"></i><i class="b"></i></div>';
+    coBox.innerHTML = '<div class="nj-skel" aria-label="Loading the checkout"><i class="t"></i><i></i><i class="w"></i><i></i><i class="b"></i></div>' + MAIL;
     root.classList.add('nj-loading');
     clearTimeout(slowT);
     slowT = setTimeout(function () { if (tok === mine && root.classList.contains('nj-loading')) fail('slow'); }, SLOW);
@@ -192,7 +202,7 @@
       if (!whop) whop = WE({ appearance: LOOK });
       var src = window.pulseSrc || 'direct', back = location.origin + location.pathname + '?nj=1';
       co = whop.checkout.create({
-        plan: PLAN,
+        checkoutConfiguration: CONFIG,
         returnUrl: /^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(back) ? back : undefined,
         attribution: { utmSource: clean(src, 'direct'), utmMedium: clean(medium, 'home'), utmCampaign: 'yt' },
         metadata: { site_src: String(src).slice(0, 60), site_sid: window.pulseSid || 'none', site_button: medium.slice(0, 40), site_checkout: 'onsite' },
@@ -201,7 +211,9 @@
       });
       var slot = h('div', 'nj-slot');
       coBox.appendChild(slot);
-      co.create('checkout').mount(slot);
+      var note = coBox.querySelector('.nj-mail'), showNote = function () { if (note) note.classList.add('on'); };   // only once Whop's form is really painted: before that its grey blocks would lie over the note
+      co.create('checkout', { onReady: showNote }).mount(slot);
+      setTimeout(showNote, 9000);
       var poll = setInterval(function () {          // onLoadingChange can stay quiet: a tall iframe means the form is there
         if (tok !== mine || !root.classList.contains('nj-loading')) { clearInterval(poll); return; }
         var f = slot.querySelector('iframe'); if (f && f.offsetHeight > 300) { clearInterval(poll); setTimeout(function () { if (tok === mine) ready(); }, 400); }
